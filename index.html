@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunstripe — Carbon Control</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1b1c;--panel:#142728;--panel2:#192e2e;--line:#294442;--ink:#edf6f2;--muted:#9ab6ad;--green:#6bd8ad;--solar:#f5c86b;--wind:#9fdadf;--nuclear:#c8b5f4;--battery:#70dbb9;--hydro:#79b9f2;--grid:#bac9d6;--red:#ff858c;--shadow:0 16px 36px #020b0b55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#1a3531 0,#0e1b1c 45%,#0e181a 100%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled,input:disabled,select:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}header{height:70px;border-bottom:1px solid var(--line);background:#102425e0}header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}.wrap{max-width:1510px;margin:auto;padding:0 26px}.brand{display:flex;align-items:center;gap:13px}.mark{width:34px;height:34px;border-radius:9px;background:#e8d166;display:grid;place-items:center;color:#173a34;font-size:22px;font-weight:900;box-shadow:0 0 25px #e8d16625}.brand h1{font-size:19px;letter-spacing:-.04em;margin:0;font-weight:750}.brand .sub{font-size:10px;font-weight:700;letter-spacing:.14em;color:#9cbeb4}.header-right{display:flex;align-items:center;gap:12px}.version{border:1px solid #47665e;color:#bedad0;padding:6px 10px;border-radius:6px;font-size:11px;white-space:nowrap}.scenario-select{display:flex;align-items:center;gap:9px}.scenario-select label{color:var(--muted);font-size:12px}.scenario-select select{border:1px solid #3a5751;border-radius:7px;background:#172e2c;padding:8px 10px;max-width:200px}.intro{padding:20px 0 16px;display:flex;align-items:end;justify-content:space-between;gap:12px}.intro h2{font-size:26px;letter-spacing:-.045em;margin:0 0 3px}.intro p{color:var(--muted);margin:0;font-size:13px}.objective{background:#153d32;border:1px solid #367552;border-radius:8px;padding:8px 12px;white-space:nowrap;font-size:12px;color:#b7f2ce;font-weight:650}.board{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px;align-items:stretch}.card{background:linear-gradient(145deg,#182d2c,#142425);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:0}.map-card{overflow:hidden;position:relative}.map-top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #38534d;gap:10px;background:#182e2e}.map-top strong{font-size:13px;letter-spacing:.02em}.map-state{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b4ccbf}.map-state i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}.clock{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.025em}.map-shell{aspect-ratio:1100/560;position:relative;background:#263f3c;overflow:hidden}.map-shell canvas{width:100%;height:100%;display:block}.map-hint{position:absolute;left:13px;bottom:9px;background:#122928d9;color:#c0d8cc;border:1px solid #43605a;border-radius:6px;padding:5px 8px;font-size:10px;pointer-events:none}.map-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#162b2b;border-top:1px solid #38534d}.transport{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.btn{background:#203b39;border:1px solid #3d5a55;border-radius:7px;padding:8px 11px;font-weight:700;font-size:12px;white-space:nowrap}.btn:hover:not(:disabled){background:#2c4d45}.btn.primary{background:var(--green);border-color:var(--green);color:#10382b}.btn.primary:hover:not(:disabled){background:#a0f1cf}.btn.icon-only{width:36px;padding:8px 0}.speed{background:#203b39;border:1px solid #3d5a55;border-radius:7px;padding:7px;font-size:12px}.progress-block{flex:1;min-width:105px;max-width:270px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:4px}.progress-track{height:6px;border-radius:6px;background:#334e49;overflow:hidden}.progress-track span{display:block;width:0%;height:100%;background:var(--green);transition:width .18s}.rail{padding:15px;display:flex;flex-direction:column;gap:13px}.rail h3{margin:0;font-size:14px;letter-spacing:-.01em}.scoreblock{padding:12px;background:#0f2221;border:1px solid #2b4841;border-radius:10px}.score-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9ab9af;font-weight:700}.score{font-size:42px;font-weight:780;line-height:1.12;letter-spacing:-.065em;margin-top:5px;font-variant-numeric:tabular-nums}.score.ok,.ok{color:var(--green)}.score.warn,.warn{color:#f4c675}.bad{color:var(--red)}.score-meta{color:#a7beb7;font-size:11px;display:flex;justify-content:space-between;gap:5px}.scorebar{position:relative;height:8px;background:#284440;margin:12px 0 6px;border-radius:4px}.scorebar span{height:100%;display:block;background:var(--green);border-radius:4px;width:0}.scorebar i{position:absolute;left:85%;height:14px;top:-3px;width:2px;background:#f2cd7a}.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{border:1px solid #2d4943;background:#162e2b;border-radius:8px;padding:9px}.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:20px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:4px}.hourly{border-top:1px solid #2d4943;padding-top:12px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px}.section-heading small{color:var(--muted);font-size:10px}.live-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:6px 0}.live-line span:first-child{color:#aac0b8}.live-line strong{font-variant-numeric:tabular-nums}.supplybar{display:flex;height:10px;background:#354c48;border-radius:5px;overflow:hidden;margin:9px 0 5px}.supplybar span{display:block;height:100%;min-width:0}.event{border:1px solid #35564b;border-radius:8px;background:#152c28;padding:10px;font-size:12px;color:#c0d8cd;line-height:1.45;margin-top:auto}.event strong{color:#edfaf2}.event p{margin:4px 0 0}.lower{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:15px 0 24px}.portfolio{padding:15px}.portfolio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.portfolio-head h3{margin:0;font-size:15px;letter-spacing:-.02em}.portfolio-head p{color:var(--muted);font-size:11px;margin:3px 0 0}.lock{color:#a5c8ba;font-size:11px;text-align:right}.resources{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.resource{background:#132a28;border:1px solid #304d45;border-radius:10px;padding:11px 10px;min-width:0}.resource-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;white-space:nowrap}.resource-dot{width:9px;height:9px;border-radius:50%;flex:none}.resource-sub{font-size:10px;color:var(--muted);margin:4px 0 8px;min-height:13px}.field{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:5px;margin-top:6px}.field label{color:#b4ccc2;font-size:10px;white-space:normal}.field input{border:1px solid #3a5750;border-radius:6px;background:#0e211f;padding:5px 6px;width:100%;font-size:12px;font-variant-numeric:tabular-nums}.resource input[type=range]{width:100%;accent-color:var(--green);margin:4px 0;cursor:pointer}.reading{font-size:10px;color:#abc9bc;margin-top:8px;white-space:nowrap}.reading strong{color:var(--ink)}.setup{border-top:1px solid #314b45;margin-top:12px;padding-top:12px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}.setup label{font-size:11px;color:var(--muted)}.setup select,.setup input[type=number]{background:#0e211f;border:1px solid #3a5750;border-radius:6px;padding:5px 7px;font-size:12px;margin-left:4px}.setup input[type=number]{width:72px}.setup .checkline{display:flex;align-items:center;gap:5px}.setup input[type=checkbox]{accent-color:var(--green)}.setup .spacer{flex:1}.error{display:none;margin-top:9px;background:#4a252a;color:#ffcbd0;padding:8px 10px;border-radius:7px;font-size:12px}.audit{padding:13px 15px;color:#a9c3b9;font-size:11px}.audit summary{cursor:pointer;color:#c7e2d7;font-weight:600}.audit p{margin:7px 0}.audit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.audit-item{border:1px solid #2d4943;padding:8px;border-radius:6px}.audit-item strong{display:block;color:var(--ink);font-size:15px}.result-overlay{display:none;position:absolute;z-index:4;inset:0;background:#061514a0;align-items:center;justify-content:center;padding:20px}.result-overlay.visible{display:flex}.result-card{background:#142d29;border:1px solid #5e9a81;border-radius:15px;text-align:center;width:min(380px,100%);padding:22px;box-shadow:0 20px 65px #0008}.result-card h3{font-size:24px;letter-spacing:-.04em;margin:6px 0}.result-card .large{font-size:45px;font-weight:780;letter-spacing:-.06em;line-height:1.1;color:var(--green)}.result-card p{color:#c2d6cc;font-size:12px;margin:7px 0 14px}.result-card .btnrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+@media(max-width:1140px){.board{grid-template-columns:minmax(0,1fr) 265px}.resources{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:0 17px}.rail{padding:12px;gap:10px}.score{font-size:36px}.map-bottom{flex-wrap:wrap}.map-shell{aspect-ratio:1100/640}.map-shell canvas{object-fit:contain}.progress-block{max-width:none}}
+@media(max-width:800px){header{height:auto;padding:12px 0}.header-right{gap:6px;flex-wrap:wrap;justify-content:flex-end}.version{display:none}.scenario-select label{display:none}.scenario-select select{max-width:155px}.brand h1{font-size:17px}.mark{display:none}.intro{align-items:flex-start;flex-direction:column}.objective{white-space:normal}.board{grid-template-columns:1fr}.map-shell{aspect-ratio:1100/560}.map-hint{display:none}.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rail>h3{grid-column:1/-1}.event{margin-top:0}.resources{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-grid{grid-template-columns:1fr}.result-card{padding:13px}.result-card h3{font-size:20px}.result-card .large{font-size:32px}}
+@media(max-width:470px){.wrap{padding:0 9px}.brand .sub{font-size:8px}.brand h1{font-size:15px}.scenario-select select{max-width:135px;font-size:11px}.intro h2{font-size:21px}.map-top{padding:7px 9px}.clock{font-size:15px}.map-top strong{font-size:10px}.map-state{font-size:9px}.rail{grid-template-columns:1fr}.resources{gap:7px}.resource{padding:9px 7px}.resource-title{font-size:11px}.field{grid-template-columns:minmax(0,1fr) 58px}.result-card p{font-size:10px}.progress-block{max-width:none}.setup{gap:9px}.setup .spacer{display:none}}
+
+.weather-panel{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);padding:15px;gap:16px}.weather-chart h3,.weather-feed h3{font-size:15px;margin:0}.weather-chart p,.weather-feed p{color:var(--muted);font-size:11px;margin:4px 0 8px}.weather-chart canvas{width:100%;height:155px;display:block;background:#102625;border-radius:8px}.weather-legend{display:flex;gap:9px;white-space:nowrap;font-size:10px;color:#d6e6de}.weather-legend span{display:flex;gap:4px;align-items:center}.weather-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}.weather-metrics{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:11px}.weather-metrics strong{color:var(--ink);margin-left:3px}.weather-feed{border-left:1px solid var(--line);padding-left:15px}.weather-events{display:grid;gap:6px;max-height:190px;overflow:auto}.weather-entry{border:1px solid #35564b;background:#132b28;border-radius:7px;padding:8px;font-size:11px;color:#c0d8cd}.weather-entry.active{border-color:#d4b065;background:#453d26}.weather-entry strong{font-size:12px;color:var(--ink);display:block}.weather-entry small{color:#acc2b4;display:block;margin-top:2px}.weather-entry.active small{color:#f4df9f}.weather-idle{color:#9ab6ad;font-size:12px;padding-top:9px}
+@media(max-width:800px){.weather-panel{grid-template-columns:1fr}.weather-feed{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:12px}.weather-chart canvas{height:145px}}
+
+.live-resource{padding:12px 10px;display:flex;flex-direction:column;gap:5px;min-height:185px}.live-big{font-size:24px;font-weight:780;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:5px 0 1px}.live-big small{font-size:12px;color:#acc7bc;font-weight:650;letter-spacing:0}.live-caption{font-size:10px;color:var(--muted);min-height:14px}.live-control{margin-top:auto}.live-control label{display:flex;justify-content:space-between;font-size:11px;color:#b7cfc5;gap:4px}.live-control label strong{color:var(--ink)}.live-control input[type=range]{width:100%;accent-color:var(--green);margin:6px 0 1px}.live-mode{width:100%;border:1px solid #3a5750;border-radius:6px;background:#0e211f;padding:5px;font-size:11px;color:var(--ink)}.soc-track{display:flex;overflow:hidden;border-radius:4px;background:#304b47;height:6px;margin:2px 0}.soc-track span:first-child{background:#70dbb9}.soc-track span:last-child{background:#99aeba}.installation summary{cursor:pointer;font-size:13px;font-weight:650;color:#c7e2d7}.install-note{font-size:11px;color:var(--muted);margin:8px 0 13px}.live-reading{font-size:11px;color:#a4cabe;font-variant-numeric:tabular-nums}
+@media(max-width:470px){.live-big{font-size:20px}.live-resource{padding:9px 7px}.live-control label{font-size:10px}}
+
+[hidden]{display:none!important}.version{font-weight:650}.map-card{position:relative}.alert-brief{position:absolute;z-index:3;left:12px;right:12px;top:66px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #bd9852;border-radius:9px;background:#352e1aee;box-shadow:0 8px 24px #06161655;color:#f4dfab;backdrop-filter:blur(8px)}.alert-brief.critical{border-color:#ff8b87;background:#452324f0;color:#ffdddd}.alert-icon{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border:1px solid currentColor;border-radius:50%;font-weight:900}.alert-main{flex:1;min-width:0}.alert-main strong{font-size:13px;display:block}.alert-impact{font-size:11px;opacity:.9}.alert-remain{font-size:11px;font-weight:700;white-space:nowrap}.pause-toggle{display:flex;align-items:center;gap:4px;font-size:10px;color:#a4c2b8;white-space:nowrap}.pause-toggle input{accent-color:var(--green)}.checkpoint{border-top:1px solid #2d4943;padding-top:11px}.checkpoint-values{display:grid;grid-template-columns:1fr 1fr;gap:9px}.checkpoint-values div{border-left:2px solid #508878;padding-left:8px}.checkpoint-values span{display:block;font-size:10px;color:var(--muted)}.checkpoint-values strong{font-size:18px;line-height:1.2;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.checkpoint-note{font-size:10px;color:#acc8bd;margin-top:7px}.operator-feedback{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin-top:12px;border:1px solid #36594e;border-radius:9px;background:#112823;padding:11px 12px}.operator-feedback>div{min-width:0}.feedback-label{font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#9ec4b4}.operator-feedback p{font-size:12px;color:#cde4d9;margin:5px 0 0}.feedback-response{padding-left:12px;border-left:1px solid #33554a}.feedback-response strong{font-size:13px;margin-top:5px;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.command-detail{font-size:11px;color:#aac7ba;margin-top:3px;overflow-wrap:anywhere}.operator-feedback .service-warning{color:#ffc0c0;font-weight:600}.result-compare{background:#0f241f;padding:8px;border-radius:7px;border:1px solid #375c4c;font-size:11px!important}.mission-trend{padding:14px 15px}.mission-trend h3{font-size:15px;margin:0}.mission-trend p{font-size:11px;color:var(--muted);margin:4px 0 6px}.mission-trend canvas{display:block;width:100%;height:155px;background:#102625;border-radius:8px}.trend-key{display:flex;gap:11px;flex-wrap:wrap;font-size:10px;color:#aac6ba}.trend-key span{display:flex;gap:5px;align-items:center}.trend-key i{width:9px;height:9px;border-radius:2px;display:inline-block}.trend-footer{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-top:7px}.replay-notice{padding:8px 10px;border-radius:7px;background:#183d31;border:1px solid #4b8870;font-size:12px;color:#c5f2d8}.map-card.alerting{border-color:#c49f60}.map-card.critical-alert{border-color:#ff8888}
+@media(max-width:800px){.alert-brief{top:58px;left:7px;right:7px;padding:6px 8px;gap:7px}.alert-main strong{font-size:11px}.alert-impact,.alert-remain{font-size:10px}.alert-icon{flex-basis:18px;width:18px;height:18px;font-size:11px}.operator-feedback{grid-template-columns:1fr}.feedback-response{padding:8px 0 0;border-left:0;border-top:1px solid #33554a}.mission-trend canvas{height:140px}}
+@media(max-width:470px){.alert-brief{top:44px}.alert-impact{display:none}.trend-footer{font-size:10px}.map-card .clock{white-space:nowrap}}
+
+/* Sunstripe light control room. Keep landscape and semantic resource hues distinct. */
+:root{color-scheme:light;--bg:#f7f5f5;--panel:#fff;--panel2:#fdfafa;--line:#e4dadd;--ink:#241d21;--muted:#65595e;--brand:#db1831;--brand-dark:#b60d24;--brand-tint:#fff0f2;--green:#147750;--solar:#b27811;--wind:#217d99;--nuclear:#7752ac;--battery:#178867;--hydro:#2578bf;--grid:#657483;--red:#c51f37;--shadow:0 5px 18px #36212e0c}
+body{background:radial-gradient(ellipse at 48% 0,#fff1f3 0,#f8f5f6 42%,#f7f7f8 100%);color:var(--ink)}
+header{background:#fff;border-bottom:3px solid var(--brand);box-shadow:0 3px 13px #2014170a}
+.brand .mark{background:var(--brand);color:white;box-shadow:0 4px 14px #db183130}
+.brand .sub{color:var(--brand-dark)}
+.version{background:#fff2f4;border-color:#efc2c9;color:var(--brand-dark)}
+.scenario-select select,.speed,.live-mode,.field input,.setup select,.setup input[type=number]{background:#fff;border-color:#d7c9ce;color:var(--ink)}
+.objective{background:var(--brand-tint);border-color:#e9a5af;color:var(--brand-dark)}
+.card{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+.map-top,.map-bottom{background:#fff;border-color:var(--line)}
+.map-top strong{color:var(--ink)}.map-state{color:var(--muted)}
+.clock{color:var(--brand-dark)}
+.map-hint{background:#fffef1e8;color:#342b29;border-color:#d6cdb9}
+.btn{background:#fff;border-color:#d7c8ce;color:var(--ink)}.btn:hover:not(:disabled){background:#f8ecee;border-color:#e9a7b1}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 7px #db18312a}
+.btn.primary:hover:not(:disabled){background:var(--brand-dark);border-color:var(--brand-dark)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--brand)}
+.progress-track,.scorebar{background:#f1e6e9}.progress-track span,.scorebar span{background:var(--brand)}
+.scorebar i{background:#765a61}
+.scoreblock{background:#fff8f9;border-color:#efc4cb}
+.score-label,.score-meta{color:var(--muted)}
+.score.ok,.ok{color:#147750}.score.warn,.warn{color:#9a5a0b}.bad{color:#bf1931}
+.stat{background:#fcfafb;border-color:#e9e0e3}
+.hourly,.checkpoint,.setup{border-color:var(--line)}
+.live-line span:first-child{color:var(--muted)}
+.supplybar{background:#ede8eb;border:1px solid #e4dadd}
+.event{background:#fff4f5;border-color:#efc5cc;color:#524148}.event strong{color:#8e1830}
+.lock,.field label,.reading,.live-big small,.live-control label,.live-reading,.pause-toggle,.checkpoint-note,.command-detail,.trend-key,.weather-idle,.weather-legend{color:var(--muted)}
+.resource{background:#fff;border-color:#e3d9dd;box-shadow:0 2px 5px #32202c06}
+.resource-title{font-weight:750}.resource-dot{outline:1px solid #33212c20}
+.resource input[type=range],.live-control input[type=range],.setup input[type=checkbox],.pause-toggle input{accent-color:var(--brand)}
+.soc-track{background:#eee6e9}.soc-track span:first-child{background:#36ab82}.soc-track span:last-child{background:#a8a2ac}
+.error{background:#ffe6eb;color:#ad1230}
+.audit,.audit summary,.installation summary{color:var(--muted)}.audit-item{border-color:var(--line)}
+.result-overlay{background:#26161ba8}
+.result-card{background:#fff;border-color:#e9b9c2;box-shadow:0 16px 42px #29111955}
+.result-card p{color:var(--muted)}
+.weather-chart canvas,.mission-trend canvas{background:#faf8f9;border:1px solid #eee6e9}
+.weather-entry{background:#faf8f9;border-color:#e5d9dd;color:var(--ink)}
+.weather-entry small{color:var(--muted)}.weather-entry.active{background:#fff3d3;border-color:#e6c177}.weather-entry.active small{color:#72500d}
+.checkpoint-values div{border-left-color:var(--brand)}
+.operator-feedback{background:#fff8f9;border-color:#ecd4d9}
+.feedback-label{color:#8f2538}.operator-feedback p{color:var(--ink)}
+.feedback-response{border-color:#ead4d9}
+.operator-feedback .service-warning{color:var(--red)}
+.result-compare{background:#fff4f5;border-color:#efd4d8}.replay-notice{background:#fff0f2;border-color:#e9b6be;color:#90223a}
+.alert-brief{background:#fff4ddec;color:#633d0e;border-color:#d3a551;box-shadow:0 7px 22px #2d171a32}
+.alert-brief.critical{background:#ffebedf5;color:#a30f28;border-color:#dc4f63}
+.map-card.alerting{border-color:#d4a354}.map-card.critical-alert{border-color:#e23a52}
+@media(max-width:800px){.feedback-response{border-top-color:#ead4d9}}
+
+
+.incident-select select{max-width:220px}.resource.faulted{border:1px solid #dd475b;background:#fff0f2}.resource.faulted .resource-title{color:#a30f28}.fault-note{display:block;margin-top:3px;color:#a71931;font-size:10px;font-weight:700}
+.weather-entry.incident{border-left:3px solid #db1831}.weather-entry.incident.active{background:#fff0f2;border-color:#db1831}.weather-entry.incident.active small{color:#9d2034}
+@media(max-width:1140px){.header-right{flex-wrap:wrap;justify-content:flex-end}.incident-select select{max-width:190px}}
+@media(max-width:800px){header{height:auto;padding:12px 0}.header-right{flex-wrap:wrap}.incident-select select{max-width:160px}}
+
+/* Client-facing hourly matched CFE visualization. Only completed ledger rows are painted. */
+.score-explainer{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.35}
+.hourly-map-card{padding:15px}
+.hourly-map-card h3{font-size:15px;margin:0}
+.hourly-map-card p{font-size:11px;color:var(--muted);margin:3px 0 8px}
+.heatmap-count{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:650}
+.heatmap-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--muted);padding:1px 0 10px}
+.heatmap-legend span{display:flex;align-items:center;gap:5px}
+.heatmap-legend i{display:inline-block;flex:none;width:13px;height:13px;border-radius:3px}
+.heatmap-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fcfafa}
+.heatmap-grid{display:grid;grid-template-columns:44px repeat(24,minmax(16px,1fr));grid-auto-rows:12px;gap:3px;min-width:630px;align-items:stretch}
+.heatmap-clock,.heatmap-day{font-size:9px;line-height:12px;color:#64575c;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.heatmap-clock{font-weight:700}.heatmap-day{text-align:right;padding-right:5px;font-weight:650}
+.heatmap-cell{display:block;min-height:12px;min-width:0;border-radius:2px;background:#e9e4e6}
+.heatmap-cell.high{background:#137950}.heatmap-cell.target{background:#67b88a}.heatmap-cell.near{background:#e9ba62}.heatmap-cell.low{background:#ed8993}.heatmap-cell.future{background:#e9e4e6}
+.heatmap-cell.shortfall{outline:2px solid #a3092a;outline-offset:-2px;background-image:repeating-linear-gradient(135deg,transparent 0,transparent 4px,#a3092a80 4px,#a3092a80 6px)}
+.heatmap-legend .shortfall{background:#fff2f5}
+.heatmap-cell:not(.future):hover{box-shadow:0 0 0 2px #38212b;z-index:1;cursor:help}
+.heatmap-footer{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-top:8px}
+@media(max-width:710px){.hourly-map-card{padding:12px}.heatmap-count{white-space:normal;text-align:right}.heatmap-footer{flex-direction:column}.heatmap-scroll{padding:6px}}
+
+/* Independently operated storage assets: explicit manual command; auto is opt-in. */
+.storage-mode{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.storage-buttons{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.storage-btn{background:#fff;border:1px solid #dacbd0;border-radius:6px;color:var(--ink);font-size:11px;font-weight:700;padding:7px 3px;min-width:0;line-height:1.2;white-space:nowrap}
+.storage-btn:hover:not(:disabled){border-color:var(--brand);background:#fff0f2}
+.storage-btn.mode-selected{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 5px #db183126}
+.storage-btn.mode-selected:hover:not(:disabled){background:var(--brand-dark);color:#fff}
+.storage-btn:disabled{background:#f2edef;color:#756870;border-color:#e2d9dd;opacity:.58}
+.storage-auto{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink);font-weight:650;cursor:pointer}
+.storage-auto input{accent-color:var(--brand);margin:0}
+.storage-mode-status{font-size:10px;line-height:1.2;color:var(--muted);font-weight:650}
+@media(max-width:470px){.storage-btn{font-size:10px;padding:7px 2px}}
+
+/* Portfolio design is a dedicated first screen; operational controls open only after confirmation. */
+.setup-screen{max-width:1160px;margin:0 auto;padding:30px 0 42px}.setup-hero{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px}.setup-hero h2{font-size:clamp(25px,4vw,36px);font-weight:800;letter-spacing:-.035em;margin:0 0 7px}.setup-hero p{color:var(--muted);font-size:14px;max-width:680px;margin:0}.setup-hero .objective{white-space:nowrap}.setup-card{padding:24px}.setup-card h3{margin:0 0 3px;font-size:17px}.setup-resources{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.setup-resources .resource{padding:16px;min-height:150px}.setup-resources .resource-title{font-size:16px}.setup-resources .resource-sub{font-size:12px;margin-bottom:14px}.setup-resources .field{grid-template-columns:minmax(0,1fr) 95px;gap:10px}.setup-resources .field input{font-size:14px;width:100%;padding:7px 8px}.setup-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:var(--brand-tint);border:1px solid #f2cdd4;border-radius:11px;padding:14px 18px;margin-top:18px}.setup-summary span{display:block;color:var(--muted);font-size:11px}.setup-summary strong{font-size:20px;font-variant-numeric:tabular-nums}.setup-mission{border-top:1px solid var(--line);margin-top:23px;padding-top:18px}.setup-mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px;align-items:end}.setup-mission-grid .scenario-select,.setup-label{display:flex;flex-direction:column;align-items:stretch;gap:6px;color:var(--muted);font-size:12px}.setup-mission-grid select,.setup-label input{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:13px;padding:9px 10px;max-width:none;width:100%}.setup-label span{display:flex;align-items:center;gap:7px}.setup-mission-grid .checkline{align-self:center;display:flex;align-items:center;gap:6px;font-size:13px}.setup-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.setup-footer p{color:var(--muted);font-size:13px;margin:0}.setup-actions{display:flex;gap:10px;flex-shrink:0}.setup-actions .primary{padding:12px 18px}.setup-card #setupError:not([hidden]){display:block;margin-top:12px}.setup-screen [hidden],#controlRoom[hidden]{display:none!important}
+@media(max-width:850px){.setup-hero{align-items:flex-start;flex-direction:column;gap:12px}.setup-resources,.setup-mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-footer{align-items:flex-start;flex-direction:column}}@media(max-width:500px){.setup-card{padding:14px}.setup-screen{padding-top:20px}.setup-resources,.setup-mission-grid{grid-template-columns:1fr}.setup-resources .resource{min-height:0}.setup-actions{width:100%;flex-wrap:wrap}.setup-actions .primary{flex:1}.setup-hero .objective{white-space:normal}.setup-summary strong{font-size:17px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="mark" aria-hidden="true">☀</div><div><div class="sub">SUNSTRIPE INTELLIGENCE</div><h1>Carbon Control</h1></div></div><div class="header-right"><div class="version">Prototype · 07 / Portfolio design</div></div></div></header>
+<main class="wrap">
+<section id="portfolioSetup" class="setup-screen" aria-labelledby="setupHeading">
+<div class="setup-hero"><div><h2 id="setupHeading">Build your portfolio</h2><p>Choose the installed capacity of your six resources before you enter the control room. Try the starter portfolio or design your own.</p></div><div class="objective">30 days · ≥85% CFE · 100% load served</div></div>
+<div class="card setup-card"><div class="section-heading"><div><h3>Installation settings</h3><p>Size generation, storage and grid access for your facility. Storage begins empty; capacity stays fixed for each mission.</p></div></div>
+<div id="installationInputs" class="resources setup-resources"></div>
+<div class="setup-summary" aria-label="Portfolio sizing summary"><div><span>Facility demand</span><strong id="setupLoad"></strong></div><div><span>Clean nameplate</span><strong id="setupGeneration"></strong></div><div><span>BESS duration</span><strong id="setupBessDuration"></strong></div><div><span>Hydro duration</span><strong id="setupHydroDuration"></strong></div></div>
+<div class="setup-mission"><h3>Mission settings</h3><div class="setup-mission-grid"><label class="setup-label">Facility load <span><input id="load" type="number" min="1" max="1000" step="5" aria-label="Facility load in MW"> MW</span></label><div class="scenario-select"><label for="scenario">Weather scenario</label><select id="scenario"><option value="typical">Typical month</option><option value="cloudy">Cloudy / low wind</option><option value="sunny">High renewables</option><option value="outage">Nuclear outage (Day 15)</option></select></div><div class="scenario-select incident-select"><label for="incidentMode">Operations</label><select id="incidentMode" aria-label="Operational challenge"><option value="none">Weather only</option><option value="renewable">Renewable farm faults</option><option value="infrastructure">Storage &amp; nuclear faults</option><option value="grid">Grid constraints</option><option value="mixed">Mixed reliability challenge</option></select></div><label class="setup-label">Grid charging threshold <span><input id="gridChargeThreshold" type="number" min="0" max="100" step="5"> %</span></label><label class="checkline"><input type="checkbox" id="randomWeather" checked> Random weather events</label></div></div>
+<p id="replayNotice" class="replay-notice" hidden></p><div id="setupError" class="error" role="alert" hidden></div>
+<div class="setup-footer"><p>Confirm your sizing, then set your dispatch and start the mission at 06:00.</p><div class="setup-actions"><button id="reset" class="btn">Reset defaults</button><button id="setupConfirm" class="btn primary">Enter control room →</button></div></div>
+</div></section>
+<section id="controlRoom" hidden aria-label="Control room">
+<section class="intro"><div><h2>Match clean energy to demand, hour by hour.</h2><p>Operate six resources for 30 days. Respond to changing weather and outages, while protecting carbon-free energy and load service.</p></div><div class="objective">Mission: ≥85% CFE · 100% load served</div></section>
+<section class="board">
+<div class="card map-card"><div class="map-top"><div><strong>Energy campus</strong><div class="map-state" id="mapState"><i></i>Planning preview</div></div><div class="clock" id="clock">06:00</div></div>
+<div id="alertBrief" class="alert-brief" hidden role="status" aria-live="polite"><span class="alert-icon" aria-hidden="true">!</span><div class="alert-main"><strong id="alertTitle">Weather alert</strong><div id="alertImpact" class="alert-impact"></div></div><span id="alertRemain" class="alert-remain"></span></div><div class="map-shell"><canvas id="campus" width="1100" height="560" role="img" aria-label="Animated energy campus with solar, wind, nuclear, BESS, pumped hydro, grid and central data center"></canvas><div class="map-hint">Moving energy packets show active transfer direction.</div><div class="result-overlay" id="results"><div class="result-card"><div class="score-label">30-day mission complete</div><h3 id="resultTitle"></h3><div class="large" id="resultScore"></div><p id="resultDetail"></p><p id="resultCompare" class="result-compare" hidden></p><div class="btnrow"><button class="btn primary" id="replayResult">Replay same events</button><button class="btn" id="editResult">New portfolio</button><button class="btn" id="closeResult">Review mission</button></div></div></div></div>
+<div class="map-bottom"><div class="transport"><button class="btn primary" id="start">Start mission</button><button class="btn" id="step" title="Complete the current hour">Next hour</button><button class="btn" id="edit">Edit portfolio</button><label><select id="speed" class="speed" aria-label="Simulation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><label class="pause-toggle" title="Pause once at each new severe weather event"><input type="checkbox" id="pauseAlerts" checked> Pause on severe alerts / faults</label></div><div class="progress-block"><div class="progress-label"><span>Mission progress</span><span id="progressText">0 / 720 h</span></div><div class="progress-track"><span id="progressFill"></span></div></div></div></div>
+<aside class="card rail"><h3>Mission performance</h3><div class="scoreblock"><div class="score-label" id="scoreLabel">Monthly CFE score</div><div class="score" id="score">—</div><div class="scorebar"><span id="scoreFill"></span><i title="85% target"></i></div><div class="score-meta"><span id="scoreMeta">Awaiting start</span><span>Target 85%</span></div><p class="score-explainer">Clean MWh delivered in each hour, weighted by requested MWh for the month.</p></div>
+<div class="stats"><div class="stat"><span>Load served</span><strong id="served">—</strong></div><div class="stat"><span>Hours ≥85%</span><strong id="hours85">0 / 720</strong></div><div class="stat"><span>Clean delivered</span><strong id="cleanMwh">0 MWh</strong></div><div class="stat"><span>Unserved energy</span><strong id="unservedMwh">0 MWh</strong></div></div>
+<div class="checkpoint"><div class="section-heading"><h3>Day checkpoint</h3><small id="checkpointDay">Day 1 / 30</small></div><div class="checkpoint-values"><div><span>Today CFE</span><strong id="todayCFE">—</strong></div><div><span>Today served</span><strong id="todayServed">—</strong></div></div><div class="checkpoint-note" id="checkpointNote">No completed hours.</div></div><div class="hourly"><div class="section-heading"><h3 id="hourHeading">Preview interval</h3><small id="hourTime">06:00–07:00</small></div><div class="live-line"><span>Demand</span><strong id="loadNow">100 MW</strong></div><div id="supplyBar" class="supplybar" aria-hidden="true"></div><div class="live-line"><span>Clean energy to load</span><strong id="cleanNow">—</strong></div><div class="live-line"><span>Hourly CFE</span><strong id="hourCFE">—</strong></div><div class="live-line"><span>Grid imports</span><strong id="gridNow">—</strong></div><div class="live-line"><span>Unserved demand</span><strong id="unservedNow">—</strong></div></div>
+<div class="event" id="event"><strong>Planning phase</strong><p>Adjust the resources below before starting. The 06:00 campus is a preview of the first interval.</p></div></aside>
+</section>
+<section class="lower">
+<div class="card portfolio"><div class="portfolio-head"><div><h3>Live dispatch console</h3><p>You set each resource ceiling. Storage starts in Hold: select Charge or Discharge, or explicitly enable auto-balance. Commands affect only the open hour and future hours.</p></div><div id="lock" class="lock">Live dispatch available</div></div><div class="resources" id="resources"></div>
+<div class="operator-feedback"><div><div class="feedback-label">Operator guidance</div><p id="operatorAdvice">Set up dispatch and start.</p><p id="serviceWarning" class="service-warning" hidden></p></div><div class="feedback-response"><div class="feedback-label">Last live command</div><strong id="commandHeadline">No commands yet</strong><div id="commandDetail" class="command-detail">Adjust a ceiling or storage mode to see the immediate hourly effect.</div></div></div>
+<div class="setup"><label>Storage priority <select id="priority"><option value="battery">BESS first</option><option value="hydro">Hydro first</option></select></label><label class="checkline"><input type="checkbox" id="gridCharge"> Permit high-CFE grid charging</label><span class="spacer"></span><button id="autoDispatch" class="btn">Reset dispatch controls</button></div><div id="error" class="error" role="alert"></div></div>
+<div class="card mission-trend"><div class="section-heading"><div><h3>Monthly mission trajectory</h3><p>Daily CFE and cumulative energy-weighted CFE, based only on completed hours. Dashed line = 85% target.</p></div><div class="trend-key"><span><i style="background:#419c7d"></i>Daily score</span><span><i style="background:#db1831"></i>Cumulative</span></div></div><canvas id="missionChart" width="1000" height="180" role="img" aria-label="Thirty day daily and cumulative CFE chart"></canvas><div class="trend-footer"><span id="daysDone">0 / 30 days completed</span><span id="trendNote">No completed intervals</span></div></div><div class="card hourly-map-card"><div class="section-heading"><div><h3>Hourly CFE map</h3><p>Every cell represents one completed hour. Hover over a cell for its exact CFE and load service.</p></div><div class="heatmap-count" id="heatmapCount">0 / 720 hours completed</div></div><div class="heatmap-legend" aria-label="Heatmap legend"><span><i class="heatmap-cell high"></i>95–100%</span><span><i class="heatmap-cell target"></i>85–95%</span><span><i class="heatmap-cell near"></i>70–85%</span><span><i class="heatmap-cell low"></i>Below 70%</span><span><i class="heatmap-cell future"></i>Not played</span><span><i class="heatmap-cell shortfall"></i>Unserved demand</span></div><div class="heatmap-scroll"><div id="hourlyHeatmap" class="heatmap-grid" role="img" aria-label="30-day hourly CFE heatmap; starts at 06:00 each day"></div></div><div class="heatmap-footer"><span id="heatmapLatest">No completed intervals. Start a mission to reveal matches.</span><span>Clock: 06:00 to 05:00 next day</span></div></div><div class="card weather-panel"><div class="weather-chart"><div class="section-heading"><div><h3 id="curveHeading">Generation curves · Day 1</h3><p>Dashed: scenario baseline. Solid: observed available output after weather and equipment faults.</p></div><div class="weather-legend"><span><i style="background:var(--solar)"></i>Solar</span><span><i style="background:var(--wind)"></i>Wind</span></div></div><canvas id="weatherChart" width="720" height="165" role="img" aria-label="Baseline and observed solar and wind generation curves for the current day"></canvas><div class="weather-metrics"><span>Solar availability <strong id="solarCF">—</strong></span><span>Wind speed <strong id="windSpeed">—</strong></span><span>Wind availability <strong id="windCF">—</strong></span></div></div><div class="weather-feed"><div class="section-heading"><h3>Weather &amp; incident watch</h3><small id="weatherSeed">Not started</small></div><p id="weatherStatus">Weather and equipment incidents reveal as the mission progresses.</p><div id="weatherEvents" class="weather-events"></div></div></div>
+
+<div class="card audit"><details><summary>Energy accounting and mission rules</summary><p>Each hour is matched separately: clean MWh delivered to load / requested MWh. Monthly CFE is the demand-weighted aggregation of all 720 hourly matches, not monthly generation netting. Hours ≥85% is a separate metric. At least 85% period CFE and zero unmet demand are required to complete the mission. A rounded display cannot override the exact threshold. Scores near 85% show extra precision.</p><p>Solar follows a clear-sky bell curve; wind uses a smooth synthetic speed profile mapped through illustrative cut-in, rated and cut-out speeds (3, 12 and 25 m/s). Fictional weather events change the actual hourly solar and wind availability. Both storage systems start empty on Day 1 and carry energy across days; charging tracks the clean share, discharge efficiency and storage limits. Grid imports count only their synthetic residual clean fraction; no credit for curtailed or ending stored energy. No financial scoring, network power flow or real ERCOT data. All animated transfers represent the accounting model, not actual power-system topology. Resource setpoints cap available generation. BESS and pumped hydro start in manual Hold; Charge or Discharge can be selected independently, or each asset can be switched to auto-balance. The selected mode controls charging/discharging subject to energy availability, SOC, power limits, load demand, and the optional high-CFE grid charging rule. Grid imports fill only the remaining demand and permitted charging, up to the player’s ceiling. Installed capacities remain fixed. Nuclear curtailment is simplified (no ramp or minimum-output constraints). Optional operational challenges add six seeded equipment incidents during a full 30-day mission. A fault limits available generation or charge/discharge/import power until recovery; stored energy and clean provenance remain intact. Event durations and failure rates are illustrative game parameters only.</p><button id="csv" class="btn">Export optional audit CSV</button><div class="audit-grid"><div class="audit-item">CFE engine<strong>Validated v0.1</strong></div><div class="audit-item">Daily reconciliation<strong id="balance">—</strong></div><div class="audit-item">Current mode<strong id="auditMode">Plan / preview</strong></div></div></details></div>
+</section></section></main>
+<script>/* Sunstripe CFE Lab (game horizon extension; original dispatch equations preserved) — original, dependency-free hourly accounting engine. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.CFEEngine=api;})(globalThis,function(){
+'use strict';
+const HOURS=24, EPS=1e-8;
+const defaults={load:100,solar:116,wind:52,nuclear:19,batteryMW:25,batteryMWh:80,batteryRTE:0.88,hydroMW:20,hydroMWh:120,hydroRTE:0.8,gridMW:100,gridCharge:false,gridChargeThreshold:0.65,priority:'battery',scenario:'typical'};
+const baseWind=[.53,.58,.62,.67,.64,.56,.48,.38,.31,.29,.26,.25,.29,.33,.38,.46,.55,.61,.65,.71,.75,.71,.65,.59];
+const baseGrid=[.39,.38,.37,.36,.35,.35,.38,.43,.51,.58,.65,.7,.73,.72,.66,.59,.52,.45,.38,.33,.32,.34,.36,.38];
+const names={typical:'Typical day',cloudy:'Cloudy / low wind',sunny:'High renewable output',outage:'Nuclear outage'};
+function profiles(scenario='typical'){
+ if(!Object.hasOwn(names,scenario))throw new Error('Unknown scenario: '+scenario);
+ const solar=Array.from({length:HOURS},(_,h)=>Math.max(0,Math.sin(Math.PI*(h+0.5-6)/12))*.9*(h>=6&&h<18?1:0));
+ const wind=baseWind.slice(), grid=baseGrid.slice(), nuclear=Array(HOURS).fill(.95);
+ if(scenario==='cloudy'){for(let h=0;h<HOURS;h++){solar[h]*=.32;wind[h]*=.42;grid[h]=Math.max(.15,grid[h]-.15);}}
+ if(scenario==='sunny'){for(let h=0;h<HOURS;h++){solar[h]=Math.min(1,solar[h]*1.09);wind[h]=Math.min(1,wind[h]*1.35);grid[h]=Math.min(1,grid[h]+.12);}}
+ if(scenario==='outage'){for(let h=12;h<20;h++)nuclear[h]=0;}
+ return {solar,wind,nuclear,grid};
+}
+function assertNumber(value,key,min=0,max=Infinity){if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)throw new Error('Invalid '+key+' (expected '+min+' to '+max+')');}
+function validate(c,p){
+ for(const key of ['load','solar','wind','nuclear','batteryMW','batteryMWh','hydroMW','hydroMWh','gridMW'])assertNumber(c[key],key);
+ for(const key of ['batteryRTE','hydroRTE'])assertNumber(c[key],key,0.000001,1);
+ assertNumber(c.gridChargeThreshold,'gridChargeThreshold',0,1);
+ if(typeof c.gridCharge!=='boolean')throw new Error('gridCharge must be boolean');
+ if(!['battery','hydro'].includes(c.priority))throw new Error('Unknown storage priority');
+ const horizon=p.solar&&p.solar.length;if(!Number.isInteger(horizon)||horizon<24||horizon>720||horizon%24!==0)throw new Error('Profiles must cover 1 to 30 complete days'); for(const key of ['solar','wind','nuclear','grid']){if(!Array.isArray(p[key])||p[key].length!==horizon)throw new Error(key+' profile must match horizon');p[key].forEach((v,h)=>assertNumber(v,key+' hour '+h,0,1));}
+}
+function makeStore(mw,mwh,rte){return {mw,mwh,eff:Math.sqrt(rte),clean:0,other:0};}
+function soc(s){return s.clean+s.other;}
+function charge(s,available,cleanFraction,alreadyCharged=0){
+ const input=Math.max(0,Math.min(available,s.mw-alreadyCharged,(s.mwh-soc(s))/s.eff));
+ s.clean+=input*cleanFraction*s.eff;s.other+=input*(1-cleanFraction)*s.eff;
+ return {input,cleanInput:input*cleanFraction,loss:input*(1-s.eff)};
+}
+function discharge(s,need){
+ const total=soc(s),output=Math.max(0,Math.min(need,s.mw,total*s.eff));
+ const removed=output/s.eff,cleanFraction=total>0?s.clean/total:0;
+ s.clean=Math.max(0,s.clean-removed*cleanFraction);s.other=Math.max(0,s.other-removed*(1-cleanFraction));
+ return {output,cleanOutput:output*cleanFraction,loss:removed-output};
+}
+function dispatchFor(c,raw={}){
+ if(raw===null)raw={};
+ const d={solarFrac:1,windFrac:1,nuclearFrac:1,batteryFrac:1,hydroFrac:1,gridFrac:1,batteryMode:'auto',hydroMode:'auto',priority:c.priority,gridCharge:c.gridCharge,...raw};
+ for(const k of ['solarFrac','windFrac','nuclearFrac','batteryFrac','hydroFrac','gridFrac'])assertNumber(d[k],k,0,1);
+ for(const k of ['batteryMode','hydroMode'])if(!['auto','hold','charge','discharge'].includes(d[k]))throw new Error('Invalid '+k);
+ if(!['battery','hydro'].includes(d.priority)||typeof d.gridCharge!=='boolean')throw new Error('Invalid dispatch controls');
+ return d;
+}
+function run(options={},customProfiles,dispatchSchedule){
+ const c={...defaults,...options},p=customProfiles||profiles(c.scenario);validate(c,p);
+ const stores={battery:makeStore(c.batteryMW,c.batteryMWh,c.batteryRTE),hydro:makeStore(c.hydroMW,c.hydroMWh,c.hydroRTE)};
+ if(dispatchSchedule!==undefined&&(!Array.isArray(dispatchSchedule)||dispatchSchedule.length!==p.solar.length))throw new Error('Dispatch schedule must match horizon');
+ const hours=[];
+ for(let h=0;h<p.solar.length;h++){
+  const d=dispatchFor(c,dispatchSchedule?dispatchSchedule[h]:{}),order=d.priority==='battery'?['battery','hydro']:['hydro','battery'];
+  const gridCap=c.gridMW*d.gridFrac;stores.battery.mw=c.batteryMW*d.batteryFrac;stores.hydro.mw=c.hydroMW*d.hydroFrac;
+  const r={hour:h,demand:c.load,solar:c.solar*p.solar[h]*d.solarFrac,wind:c.wind*p.wind[h]*d.windFrac,nuclear:c.nuclear*p.nuclear[h]*d.nuclearFrac,gridCFE:p.grid[h],
+   batteryCharge:0,batteryGridCharge:0,batteryDischarge:0,batteryCleanDischarge:0,batteryLoss:0,
+   hydroCharge:0,hydroGridCharge:0,hydroDischarge:0,hydroCleanDischarge:0,hydroLoss:0,gridDirect:0,gridCharge:0,curtailment:0,unserved:0};
+  r.startSOC=soc(stores.battery)+soc(stores.hydro);
+  r.generation=r.solar+r.wind+r.nuclear;
+  r.directClean=Math.min(r.demand,r.generation);
+  // Dedicated supply serves load first; only contemporaneous excess may charge.
+  let excess=Math.max(0,r.generation-r.demand),need=Math.max(0,r.demand-r.generation);
+  for(const key of order){
+   if(excess>0&&['auto','charge'].includes(d[key+'Mode'])){const x=charge(stores[key],excess,1);r[key+'Charge']=x.input;r[key+'Loss']+=x.loss;excess-=x.input;}
+   if(need>0&&['auto','discharge'].includes(d[key+'Mode'])){const x=discharge(stores[key],need);r[key+'Discharge']=x.output;r[key+'CleanDischarge']=x.cleanOutput;r[key+'Loss']+=x.loss;need-=x.output;}
+  }
+  r.curtailment=excess;
+  r.gridDirect=Math.min(need,gridCap);r.unserved=Math.max(0,need-r.gridDirect);
+  // Optional high-CFE grid charging uses spare import capacity, never at the expense of load.
+  if(d.gridCharge&&r.gridCFE>=c.gridChargeThreshold&&r.unserved<EPS){
+   let headroom=Math.max(0,gridCap-r.gridDirect);
+   for(const key of order){
+    if(r[key+'Discharge']>EPS||!['auto','charge'].includes(d[key+'Mode']))continue;
+    const x=charge(stores[key],headroom,r.gridCFE,r[key+'Charge']);
+    r[key+'GridCharge']=x.input;r[key+'Charge']+=x.input;r[key+'Loss']+=x.loss;r.gridCharge+=x.input;headroom-=x.input;
+   }
+  }
+  r.gridImport=r.gridDirect+r.gridCharge;
+  r.batterySOC=soc(stores.battery);r.hydroSOC=soc(stores.hydro);
+  r.batteryCleanSOC=stores.battery.clean;r.hydroCleanSOC=stores.hydro.clean;
+  r.endSOC=r.batterySOC+r.hydroSOC;r.losses=r.batteryLoss+r.hydroLoss;
+  r.served=r.demand-r.unserved;
+  r.cleanServed=Math.min(r.served,r.directClean+r.batteryCleanDischarge+r.hydroCleanDischarge+r.gridDirect*r.gridCFE);
+  // Denominator remains total requested load: shortages cannot inflate the score.
+  r.cfe=r.demand>0?r.cleanServed/r.demand:null;
+  r.balanceError=r.generation+r.gridImport+r.batteryDischarge+r.hydroDischarge-r.served-r.batteryCharge-r.hydroCharge-r.curtailment;
+  r.storageBalanceError=r.startSOC+r.batteryCharge+r.hydroCharge-r.batteryDischarge-r.hydroDischarge-r.losses-r.endSOC;
+  hours.push(r);
+ }
+ const total={};for(const k of ['demand','served','unserved','cleanServed','solar','wind','nuclear','generation','directClean','batteryCharge','batteryDischarge','batteryCleanDischarge','batteryGridCharge','hydroCharge','hydroDischarge','hydroCleanDischarge','hydroGridCharge','gridDirect','gridCharge','gridImport','curtailment','losses'])total[k]=hours.reduce((s,r)=>s+r[k],0);
+ total.cfe=total.demand>0?total.cleanServed/total.demand:null;
+ total.reliability=total.demand>0?total.served/total.demand:null;
+ total.finalSOC=hours[hours.length-1].endSOC;
+ total.energyBalanceError=total.generation+total.gridImport-total.served-total.curtailment-total.losses-total.finalSOC;
+ total.maxBalanceError=Math.max(...hours.map(r=>Math.max(Math.abs(r.balanceError),Math.abs(r.storageBalanceError))));
+ total.hoursAt85=hours.filter(r=>r.cfe!==null&&r.cfe>=.85-EPS).length;
+ total.passed=total.cfe!==null&&total.cfe>=.85-EPS&&total.unserved<EPS;
+ return {config:c,profiles:p,hours,total};
+}
+return {run,profiles,defaults,names,HOURS,dispatchFor};
+});
+
+
+
+
+</script>
+<script>/* Idealized weather profiles and seeded, bounded game events. Synthetic only. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.CFEWeather=api;})(globalThis,function(){
+'use strict';
+const START=6,HOURS=24,TAU=2*Math.PI;
+const T={cutIn:3,rated:12,cutOut:25}; // Illustrative turbine curve, not a vendor specification.
+const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
+const hour=i=>(i+START)%24;
+const clock=i=>String(hour(i)).padStart(2,'0')+':00';
+const day=i=>Math.floor(i/24)+1;
+function windPower(v){if(!Number.isFinite(v)||v<T.cutIn||v>=T.cutOut)return 0;if(v>=T.rated)return 1;return cap((v**3-T.cutIn**3)/(T.rated**3-T.cutIn**3),0,1);}
+function solarPower(h){return h>=6&&h<18?cap(Math.sin(Math.PI*(h+.5-6)/12)/Math.sin(Math.PI*5.5/12),0,1):0;}
+function generator(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+function freshSeed(){if(typeof globalThis.crypto!=='undefined'&&typeof globalThis.crypto.getRandomValues==='function')return globalThis.crypto.getRandomValues(new Uint32Array(1))[0];return Math.floor(Math.random()*4294967296)>>>0;}
+function baseline(engine,scenario,days=30){
+ if(!Number.isInteger(days)||days<1||days>30)throw Error('Day count must be 1–30.');
+ const typical=engine.profiles(scenario==='outage'?'typical':scenario),outage=engine.profiles('outage');
+ const solar=[],wind=[],windSpeed=[],nuclear=[],grid=[];
+ // 9.398 m/s is a synthetic mean calibrated so the unchanged starter portfolio
+ // reaches approximately 85% on an ideal typical day. No site observations implied.
+ for(let i=0;i<days*HOURS;i++){
+  const h=hour(i),ss=scenario==='cloudy'?.32:scenario==='sunny'?1.09:1,ws=scenario==='cloudy'?.75:scenario==='sunny'?1.1:1;
+  const speed=(9.398+1.15*Math.cos(TAU*(h+.5)/24))*ws;
+  solar.push(cap(solarPower(h)*ss,0,1));windSpeed.push(speed);wind.push(windPower(speed));
+  // One 8-hour outage at the middle of the mission, not every day.
+  nuclear.push(scenario==='outage'&&day(i)===Math.ceil(days/2)?outage.nuclear[h]:typical.nuclear[h]);grid.push(typical.grid[h]);
+ }
+ return {profiles:{solar,wind,nuclear,grid},windSpeed};
+}
+function make(engine,scenario='typical',seed=null,enabled=false,days=30){
+ const ideal=baseline(engine,scenario,days);
+ const profiles=Object.fromEntries(Object.entries(ideal.profiles).map(([k,a])=>[k,a.slice()])),windSpeed=ideal.windSpeed.slice(),events=[];
+ if(enabled){
+  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Weather seed must be an unsigned 32-bit integer.');
+  const rand=generator(seed),int=(lo,hi)=>lo+Math.floor(rand()*(hi-lo+1)),between=(lo,hi)=>lo+rand()*(hi-lo);
+  for(let d=0;d<days;d++){
+   const offset=d*HOURS,solarLength=int(2,4),solarStart=offset+int(1,12-solarLength);
+   const selector=rand(); let solarName,solarKind,solarFactor,stormWind=1;
+   if(selector<.42){solarName='Passing clouds';solarKind='cloud';solarFactor=between(.45,.75);}
+   else if(selector<.67){solarName='Rain';solarKind='rain';solarFactor=between(.25,.55);}
+   else if(selector<.82){solarName='Thunderstorm';solarKind='thunder';solarFactor=between(.10,.30);stormWind=between(1.12,1.42);}
+   else if(selector<.92){solarName='Snowfall';solarKind='snow';solarFactor=between(.06,.28);}
+   else {solarName='Heavy overcast';solarKind='cloud';solarFactor=between(.18,.40);}
+   events.push({id:'solar-weather-'+d,kind:solarKind,name:solarName,start:solarStart,end:solarStart+solarLength,factor:solarFactor,detail:'Solar output reduced by '+Math.round((1-solarFactor)*100)+'%.'+(stormWind>1?' Wind speed rises by '+Math.round((stormWind-1)*100)+'%.':'')});
+   for(let i=solarStart;i<solarStart+solarLength;i++){profiles.solar[i]*=solarFactor;windSpeed[i]*=stormWind;}
+   const windLength=int(2,4),windStart=offset+int(0,24-windLength),kind=rand();
+   if(kind<.50){
+    const factor=between(.52,.78);events.push({id:'wind-weather-'+d,kind:'lull',name:'Wind lull',start:windStart,end:windStart+windLength,factor,detail:'Wind speed falls by '+Math.round((1-factor)*100)+'%.'});
+    for(let i=windStart;i<windStart+windLength;i++)windSpeed[i]*=factor;
+   }else if(kind<.86){
+    const factor=between(1.18,1.48);events.push({id:'wind-weather-'+d,kind:'gust',name:'Gust front',start:windStart,end:windStart+windLength,factor,detail:'Wind speed rises by '+Math.round((factor-1)*100)+'% (subject to rated output).'});
+    for(let i=windStart;i<windStart+windLength;i++)windSpeed[i]*=factor;
+   }else if(kind<.94){
+    const speed=between(25.5,29.5);events.push({id:'wind-weather-'+d,kind:'cutout',name:'High-wind shutdown',start:windStart,end:windStart+windLength,speed,detail:'Wind exceeds the illustrative 25 m/s cut-out speed; turbine output is zero.'});
+    for(let i=windStart;i<windStart+windLength;i++)windSpeed[i]=speed;
+   }else{
+    const speed=between(27,35),factor=between(.06,.20);events.push({id:'wind-weather-'+d,kind:'typhoon',name:'Typhoon',start:windStart,end:windStart+windLength,speed,factor,detail:'Storm winds exceed cut-out; wind output is zero. Solar reduced '+Math.round((1-factor)*100)+'% during daylight.'});
+    for(let i=windStart;i<windStart+windLength;i++){windSpeed[i]=speed;profiles.solar[i]*=factor;}
+   }
+  }
+  for(let i=0;i<days*HOURS;i++)profiles.wind[i]=windPower(windSpeed[i]);
+  events.sort((a,b)=>a.start-b.start);
+ }
+ return {seed:enabled?seed:null,enabled,days,profiles,ideal:ideal.profiles,windSpeed,idealWindSpeed:ideal.windSpeed,events};
+}
+function at(plan,index){return plan.events.filter(e=>e.start<=index&&index<e.end);}
+return {START,HOURS,T,hour,clock,day,windPower,solarPower,baseline,make,at,freshSeed};
+});
+</script>
+<script>/* CFE game session controller using extended-horizon accounting and live operator commands. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.CFEGame=api;})(globalThis,function(){
+'use strict';
+// Operational availability is separate from weather and player commands.
+// All event sizes/durations are fictional gameplay parameters, not asset failure statistics.
+const INCIDENT_MODES={
+ none:[],
+ renewable:['solar','wind','solar','wind','solar','wind'],
+ infrastructure:['battery','hydro','nuclear','battery','hydro','nuclear'],
+ grid:['grid','grid','grid','grid','grid','grid'],
+ mixed:['solar','wind','battery','hydro','nuclear','grid']
+};
+const INCIDENT_SPECS={
+ solar:{name:'Solar farm inverter trip',hours:[3,7],factor:[.25,.60],description:'An inverter block is unavailable.'},
+ wind:{name:'Wind farm collector fault',hours:[4,8],factor:[.25,.65],description:'A collector feeder trips; only part of the farm remains available.'},
+ battery:{name:'BESS PCS outage',hours:[3,7],factor:[0,0],description:'The battery power conversion system is offline; energy remains stored.'},
+ hydro:{name:'Pumped hydro unit outage',hours:[4,9],factor:[0,0],description:'Pumping and generation are unavailable; reservoir energy remains stored.'},
+ nuclear:{name:'Nuclear unit trip',hours:[6,12],factor:[0,0],description:'Firm nuclear output is unavailable until the end of the interruption.'},
+ grid:{name:'Grid import constraint',hours:[3,7],factor:[.25,.55],description:'Grid connection import capability is temporarily derated.'}
+};
+function makeIncidents(mode='none',seed=null,days=30){
+ if(!Object.hasOwn(INCIDENT_MODES,mode))throw Error('Unknown operational challenge: '+mode);
+ if(!Number.isInteger(days)||days<1||days>30)throw Error('Day count must be 1-30.');
+ const length=days*24,availability=Object.fromEntries(Object.keys(INCIDENT_SPECS).map(k=>[k,Array(length).fill(1)])),events=[];
+ if(mode==='none'||seed===null)return {mode,events,availability};
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Mission seed must be an unsigned 32-bit integer.');
+ let a=(seed^0x5e12ca37)>>>0,rand=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
+ const int=(lo,hi)=>lo+Math.floor(rand()*(hi-lo+1));
+ const types=INCIDENT_MODES[mode].slice();
+ // Independent seeded shuffle and one incident per mission segment. No exact event timing is exposed in advance.
+ for(let i=types.length-1;i>0;i--){const j=int(0,i);[types[i],types[j]]=[types[j],types[i]];}
+ const count=Math.min(types.length,Math.max(1,Math.floor(days/2)));
+ for(let j=0;j<count;j++){
+  const resource=types[j],spec=INCIDENT_SPECS[resource],lo=Math.floor(j*length/count),hi=Math.floor((j+1)*length/count);
+  const duration=Math.min(hi-lo,int(...spec.hours));
+  const daylight=resource==='solar'?Array.from({length:hi-duration-lo+1},(_,i)=>lo+i).filter(i=>i%24>=1&&i%24<=9):[];
+  const start=daylight.length?daylight[int(0,daylight.length-1)]:int(lo,hi-duration),end=start+duration;
+  const factor=spec.factor[0]===spec.factor[1]?spec.factor[0]:Math.round(100*(spec.factor[0]+rand()*(spec.factor[1]-spec.factor[0])))/100;
+  const label=resource==='battery'||resource==='hydro'?'charge/discharge power':resource==='grid'?'import capacity':'available generation';
+  events.push({id:'incident-'+j,category:'equipment',kind:'incident',resource,name:spec.name,start,end,factor,detail:spec.description+' '+Math.round(factor*100)+'% '+label+' remains.'});
+  for(let i=start;i<end;i++)availability[resource][i]=factor;
+ }
+ return {mode,events,availability};
+}
+function combinedProfiles(weather,incidents){
+ if(!incidents.events.length)return weather.profiles;
+ const out={...weather.profiles};for(const k of ['solar','wind','nuclear'])out[k]=weather.profiles[k].map((v,i)=>v*incidents.availability[k][i]);return out;
+}
+function effectiveCommands(schedule,incidents){
+ if(!incidents.events.length)return schedule;
+ return schedule.map((d,i)=>({...d,batteryFrac:d.batteryFrac*incidents.availability.battery[i],hydroFrac:d.hydroFrac*incidents.availability.hydro[i],gridFrac:d.gridFrac*incidents.availability.grid[i]}));
+}
+function incidentsAt(incidents,i){return incidents.events.filter(e=>e.start<=i&&i<e.end);}
+
+function create(engine,weather,initial={},options={}){
+ const fresh=options.seedProvider||weather.freshSeed;
+ const defaults={...engine.defaults,randomWeather:true,days:30};
+ const initialDispatch=c=>engine.dispatchFor(c,options.initialDispatch||{});
+ const scheduleFor=(length,command)=>Array.from({length},()=>({...command}));
+ let config={...defaults,...initial},phase='planning',elapsed=0,missionSeed=null,plan=weather.make(engine,config.scenario,null,false,config.days),incidents=makeIncidents(config.incidentMode||'none',null,config.days),current=initialDispatch(config),schedule=scheduleFor(plan.profiles.solar.length,current),run=engine.run(config,plan.profiles,schedule);
+ function recalc(next,command=current){const candidate=weather.make(engine,next.scenario,null,false,next.days),incidentPlan=makeIncidents(next.incidentMode||'none',null,next.days),dispatch=engine.dispatchFor(next,command),commands=scheduleFor(candidate.profiles.solar.length,dispatch),result=engine.run(next,candidate.profiles,commands);config=next;plan=candidate;incidents=incidentPlan;missionSeed=null;current=dispatch;schedule=commands;run=result;}
+ function configure(patch){if(phase!=='planning')throw Error('Installed capacity is fixed during a mission.');const newConfig={...config,...patch};recalc(newConfig,{...current,...(Object.hasOwn(patch,'priority')?{priority:patch.priority}:{}),...(Object.hasOwn(patch,'gridCharge')?{gridCharge:patch.gridCharge}:{})});return view();}
+ function setDispatch(patch){
+  if(phase==='complete')throw Error('Start a new mission to dispatch again.');
+  const command=engine.dispatchFor(config,{...current,...patch}),next=schedule.slice();
+  // Completed hours are immutable. Apply new setpoints to the open interval and future intervals.
+  for(let i=elapsed;i<next.length;i++)next[i]={...command};
+  const result=engine.run(config,combinedProfiles(plan,incidents),effectiveCommands(next,incidents));current=command;schedule=next;run=result;return view();
+ }
+ function edit(){phase='planning';elapsed=0;recalc(config);return view();}
+ function reset(){phase='planning';elapsed=0;recalc({...defaults},initialDispatch(defaults));return view();}
+ function begin(mode){const seed=config.randomWeather||(config.incidentMode||'none')!=='none'?fresh():null,next=weather.make(engine,config.scenario,seed,config.randomWeather,config.days),incidentPlan=makeIncidents(config.incidentMode||'none',seed,config.days),commands=scheduleFor(next.profiles.solar.length,current),result=engine.run(config,combinedProfiles(next,incidentPlan),effectiveCommands(commands,incidentPlan));missionSeed=seed;plan=next;incidents=incidentPlan;schedule=commands;run=result;elapsed=0;phase=mode;}
+ function start(){if(phase==='planning')begin('running');else if(phase==='paused')phase='running';return view();}
+ function pause(){if(phase==='running')phase='paused';return view();}
+ function step(){if(phase==='planning')begin('paused');if(phase==='running'||phase==='paused'){elapsed=Math.min(run.hours.length,elapsed+1);if(elapsed===run.hours.length)phase='complete';}return view();}
+ function view(){
+  const activeHour=phase==='planning'?0:Math.min(run.hours.length-1,elapsed);
+  const played=run.hours.slice(0,elapsed);
+  const totals=played.reduce((a,r)=>{a.demand+=r.demand;a.served+=r.served;a.clean+=r.cleanServed;a.unserved+=r.unserved;a.hoursAt85+=r.cfe!==null&&r.cfe>=.85-1e-8?1:0;return a;},{demand:0,served:0,clean:0,unserved:0,hoursAt85:0});
+  totals.cfe=totals.demand>0?totals.clean/totals.demand:null;
+  totals.reliability=totals.demand>0?totals.served/totals.demand:null;
+  totals.passed=phase==='complete'&&run.total.passed;
+  return {phase,elapsed,activeHour,clockHour:weather.hour(activeHour),day:weather.day(activeHour),totalHours:run.hours.length,config:{...config},dispatch:{...current},schedule, row:run.hours[activeHour],totals,run,weather:plan,activeWeather:weather.at(plan,activeHour),missionSeed,incidents,activeIncidents:incidentsAt(incidents,activeHour),availability:Object.fromEntries(Object.entries(incidents.availability).map(([k,values])=>[k,values[activeHour]]))};
+ }
+ return {configure,setDispatch,edit,reset,start,pause,step,view};
+}
+return {create,makeIncidents,incidentsAt,combinedProfiles,effectiveCommands};
+});
+</script>
+<script>/* Read-only operator feedback and mission summaries. Never changes dispatch or score. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.CFEOps=api;})(globalThis,function(){
+'use strict';
+const severe=new Set(['snow','thunder','typhoon','cutout','incident']);
+const EPS=1e-8;
+const rate=(a,b)=>b>EPS?a/b:null;
+function summaries(s){
+ const days=[];let cumDemand=0,cumClean=0,cumServed=0;
+ for(let offset=0;offset<s.totalHours;offset+=24){
+  const hours=s.run.hours.slice(offset,Math.min(offset+24,s.elapsed));
+  if(!hours.length)break;
+  const a=hours.reduce((m,r)=>{m.demand+=r.demand;m.clean+=r.cleanServed;m.served+=r.served;m.unserved+=r.unserved;return m;},{demand:0,clean:0,served:0,unserved:0});
+  cumDemand+=a.demand;cumClean+=a.clean;cumServed+=a.served;
+  days.push({day:offset/24+1,hours:hours.length,...a,cfe:rate(a.clean,a.demand),reliability:rate(a.served,a.demand),cumulativeCFE:rate(cumClean,cumDemand),cumulativeReliability:rate(cumServed,cumDemand)});
+ }
+ return {days,current:days.find(d=>d.day===s.day)||null,lastComplete:[...days].reverse().find(d=>d.hours===24)||null};
+}
+function activeAlert(s){
+ if(s.phase==='planning'||s.phase==='complete')return null;
+ const r=s.row,p=s.run.profiles,b=s.weather.ideal,i=s.activeHour;
+ const events=[...(s.activeWeather||[]),...(s.activeIncidents||[])];
+ const nuclearOut=s.config.scenario==='outage'&&p.nuclear[i]===0&&s.config.nuclear>0;
+ if(!events.length&&!nuclearOut&&r.unserved<=EPS)return null;
+ const critical=r.unserved>EPS||nuclearOut||events.some(e=>severe.has(e.kind));
+ const name=r.unserved>EPS?'Open-hour supply shortfall':nuclearOut&&!events.length?'Nuclear interruption':events.map(e=>e.name).join(' + ');
+ const solarDelta=s.config.solar*(p.solar[i]-b.solar[i]),windDelta=s.config.wind*(p.wind[i]-b.wind[i]);
+ return {name,critical,events,nuclearOut,solarDelta,windDelta,remaining:events.length?Math.min(...events.map(e=>e.end-i)):null,unserved:r.unserved};
+}
+function advice(s){
+ const r=s.row,d=s.dispatch,c=s.config,i=s.activeHour,prev=i>0?s.run.hours[i-1]:null;
+ const stores=['battery','hydro'];
+ const startSoc=k=>prev?prev[k+'SOC']:0;
+ const startClean=k=>prev?prev[k+'CleanSOC']:0;
+ const available=k=>c[k]*s.run.profiles[k][i];
+ const cap=k=>s.availability?.[k]??1;
+ const canRelease=k=>startSoc(k)>EPS&&c[k+'MW']*cap(k)>EPS&&d[k+'Frac']>EPS&&['hold','charge'].includes(d[k+'Mode']);
+ const hasSpare=k=>c[k+'MWh']-r[k+'SOC']>EPS&&c[k+'MW']*cap(k)>EPS;
+ if(s.phase==='planning')return 'Start with your chosen resource ceilings. Storage is manual unless you enable auto-balance; select Charge, Discharge, or Hold.';
+ if(s.phase==='complete')return s.totals.passed?'Both monthly objectives achieved. Replay the same mission events to test another strategy.':'Review the daily score and shortage history. A replay uses the same weather and equipment sequence, so you can compare strategies.';
+ if(r.unserved>EPS){
+  const clipped=['solar','wind','nuclear'].filter(k=>available(k)-r[k]>EPS);
+  if(clipped.length)return 'Raise the '+clipped.join(' / ')+' dispatch ceiling to use available generation before this hour closes.';
+  if(d.gridFrac<1-EPS&&c.gridMW*cap('grid')>EPS)return 'Raise the grid import ceiling to restore load service before this hour closes.';
+  const held=stores.filter(k=>canRelease(k)||startSoc(k)>EPS&&d[k+'Frac']<1-EPS&&c[k+'MW']*cap(k)>EPS);
+  if(held.length)return 'Release available stored energy by increasing its dispatch ceiling or selecting Discharge (or opting in to auto-balance).';
+  return 'Available supply is insufficient at the current physical limits. Check grid and storage availability; the open-hour shortage will count when committed.';
+ }
+ if(r.curtailment>EPS){
+  const room=stores.filter(k=>hasSpare(k)&&(['hold','discharge'].includes(d[k+'Mode'])||d[k+'Frac']<1-EPS));
+  if(room.length)return 'Clean generation is being curtailed. Allow charging or increase the storage power ceiling if you want to save it.';
+  return 'Clean surplus remains after charging limits. Curtailed energy is not credited to CFE.';
+ }
+ if(r.gridDirect>EPS){
+  const cleanHeld=stores.filter(k=>canRelease(k)&&startClean(k)/startSoc(k)>r.gridCFE+EPS);
+  if(cleanHeld.length)return 'Stored energy is cleaner than the current residual grid mix. Consider releasing it now, or holding it for a later deficit.';
+  if(!d.gridCharge&&r.gridCFE>=c.gridChargeThreshold&&r.gridImport<c.gridMW*d.gridFrac*cap('grid')-EPS&&stores.some(hasSpare))return 'High-CFE grid energy is available with import headroom. Consider allowing grid charging; only the tracked clean share survives storage losses.';
+  return 'The grid is covering the remaining demand. Watch stored clean energy and avoid restricting imports below the supply gap.';
+ }
+ if(r.batteryCharge+r.hydroCharge>EPS)return 'Storage is charging. Save clean surplus for a later hour when local output falls.';
+ if(r.batteryDischarge+r.hydroDischarge>EPS)return 'Storage is filling the supply gap. Check remaining energy before holding or releasing more.';
+ return 'The campus is fully supplied in this interval. Keep an eye on the next weather alert.';
+}
+const labels={solarFrac:'Solar ceiling',windFrac:'Wind ceiling',nuclearFrac:'Nuclear ceiling',batteryFrac:'BESS power ceiling',hydroFrac:'Hydro power ceiling',gridFrac:'Grid import ceiling',batteryMode:'BESS mode',hydroMode:'Hydro mode',priority:'Storage priority',gridCharge:'Grid charging'};
+function commandFeedback(before,after){
+ if(!before||before.activeHour!==after.activeHour||before.elapsed!==after.elapsed)return null;
+ const keys=Object.keys(labels).filter(k=>before.dispatch[k]!==after.dispatch[k]);
+ if(!keys.length)return null;
+ const value=(k,v)=>k.endsWith('Frac')?Math.round(v*100)+'%':typeof v==='boolean'?(v?'on':'off'):String(v);
+ return {hour:after.activeHour,day:after.day,changes:keys.map(k=>labels[k]+' '+value(k,before.dispatch[k])+' → '+value(k,after.dispatch[k])),
+  cfeDelta:100*((after.row.cfe??0)-(before.row.cfe??0)),unservedDelta:after.row.unserved-before.row.unserved,
+  gridDelta:after.row.gridImport-before.row.gridImport,storedDelta:after.row.endSOC-before.row.endSOC};
+}
+function newSevere(s,seen){
+ if(s.phase==='planning'||s.phase==='complete')return [];
+ return [...(s.activeWeather||[]),...(s.activeIncidents||[])].filter(e=>severe.has(e.kind)&&!seen.has(e.id));
+}
+return {summaries,activeAlert,advice,commandFeedback,newSevere};
+});
+</script>
+<script>'use strict';
+const E=window.CFEEngine,G=window.CFEGame,Weather=window.CFEWeather,Ops=window.CFEOps,$=id=>document.getElementById(id);
+let replayRequest=null,replayBenchmark=null;
+const manualDefaults={batteryMode:'hold',hydroMode:'hold'};
+const game=G.create(E,Weather,{}, {initialDispatch:manualDefaults,seedProvider:()=>{if(replayRequest!==null){const seed=replayRequest.seed;replayRequest=null;return seed;}return Weather.freshSeed();}}),canvas=$('campus'),ctx=canvas.getContext('2d'),W=1100,H=560;
+const C={solar:'#f5c86b',wind:'#9fdadf',nuclear:'#c8b5f4',battery:'#70dbb9',hydro:'#79b9f2',grid:'#bac9d6',unserved:'#ff858c',campus:'#76e8bf'};
+const defs=[
+ ['Solar','solar','Variable daylight generation',[['solar','Capacity (MW)',0,5]]],
+ ['Wind','wind','Variable wind generation',[['wind','Capacity (MW)',0,5]]],
+ ['BESS','battery','Short-duration storage',[['batteryMW','Power (MW)',0,5],['batteryMWh','Energy (MWh)',0,10],['batteryRTE','Efficiency (%)',1,1,100]]],
+ ['Pumped hydro','hydro','Energy storage reservoir',[['hydroMW','Power (MW)',0,5],['hydroMWh','Energy (MWh)',0,10],['hydroRTE','Efficiency (%)',1,1,100]]],
+ ['Nuclear','nuclear','Firm clean generation',[['nuclear','Capacity (MW)',0,5]]],
+ ['Open grid','grid','Residual grid CFE',[['gridMW','Import cap (MW)',0,5]]]
+];
+const pctFields=new Set(['batteryRTE','hydroRTE','gridChargeThreshold']);
+const numeric=['solar','wind','batteryMW','batteryMWh','batteryRTE','hydroMW','hydroMWh','hydroRTE','nuclear','gridMW','load','gridChargeThreshold'];
+const configKeys=[...numeric,'scenario','randomWeather','incidentMode'];
+const dispatchKeys=['solarFrac','windFrac','batteryFrac','hydroFrac','nuclearFrac','gridFrac','batteryMode','hydroMode','priority','gridCharge'];
+const n=(v,d=1)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=(v)=>v===null?'—':v<.85 && v*100>=84.995?'<85.00%':(v*100).toFixed(2)+'%';
+const hr=h=>Weather.clock(h);
+const cap=(v,a,b)=>Math.min(b,Math.max(a,v));
+const allActive=()=>[...S.activeWeather,...S.activeIncidents];
+function buildFields(){
+ $('installationInputs').innerHTML=defs.map(([title,k,sub,fields])=>'<div class="resource"><div class="resource-title"><i class="resource-dot" style="background:'+C[k]+'"></i>'+title+'</div><div class="resource-sub">'+sub+'</div>'+fields.map(([id,label,min,step,max])=>'<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" min="'+min+'" step="'+step+'" '+(max!==undefined?'max="'+max+'"':'')+' aria-label="'+title+' '+label+'"></div>').join('')+'</div>').join('');
+ $('resources').innerHTML=defs.map(([title,k])=>{
+  const storage=k==='battery'||k==='hydro',grid=k==='grid',label=storage?'Power limit':grid?'Import ceiling':'Dispatch ceiling';
+  const mode=storage?'<div class="storage-mode"><input id="'+k+'Mode" type="hidden" value="hold"><div class="storage-buttons" role="group" aria-label="'+title+' manual operating mode"><button type="button" id="'+k+'ChargeBtn" class="storage-btn" aria-pressed="false" title="Charge only when permitted energy is available; click again to hold">Charge</button><button type="button" id="'+k+'DischargeBtn" class="storage-btn" aria-pressed="false" title="Discharge only to supply load; click again to hold">Discharge</button></div><label class="storage-auto"><input id="'+k+'Auto" type="checkbox"> Auto-balance</label><div class="storage-mode-status" id="'+k+'ModeStatus" aria-live="polite">Manual · Hold</div></div>':'';
+  return '<div class="resource live-resource" id="resource-'+k+'"><div class="resource-title"><i class="resource-dot" style="background:'+C[k]+'"></i>'+title+'</div><div class="live-big" id="live-'+k+'">—</div><div class="live-caption" id="caption-'+k+'">—</div>'+(storage?'<div class="soc-track"><span id="clean-'+k+'"></span><span id="other-'+k+'"></span></div>':'')+'<div class="live-reading" id="detail-'+k+'">—</div><div class="live-control"><label for="'+k+'Frac">'+label+' <strong id="limit-'+k+'">100%</strong></label><input id="'+k+'Frac" type="range" min="0" max="100" step="5" value="100" aria-label="'+title+' live dispatch ceiling"></div>'+mode+'</div>';
+ }).join('');
+}
+buildFields();
+let setupVisible=true;
+let S=game.view(),badInput=false,acc=0,lastFrame=0,shownResults=false,lastFeedback=null,severeSeen=new Set(),pausedAlert=null,rotorAngle=0,heatmapRendered=0,heatmapDays=0;
+function writeFields(){for(const key of numeric)$(key).value=pctFields.has(key)?Math.round(S.config[key]*100):S.config[key];$('scenario').value=S.config.scenario;$('randomWeather').checked=S.config.randomWeather;$('incidentMode').value=S.config.incidentMode||'none';}
+function readFields(){const x={};for(const key of numeric){const raw=$(key).value;if(raw.trim()==='')throw Error('Please enter a value for every resource.');const value=Number(raw);if(!Number.isFinite(value)||value<0)throw Error('Capacity values must be nonnegative.');if(key==='load'&&value<1)throw Error('Facility load must be at least 1 MW.');x[key]=value/(pctFields.has(key)?100:1);}x.scenario=$('scenario').value;x.randomWeather=$('randomWeather').checked;const mode=$('incidentMode').value||'none';if(mode!=='none'||S.config.incidentMode)x.incidentMode=mode;return x;}
+function change(){if(S.phase!=='planning')return;try{const next=readFields();if(replayRequest&&(next.scenario!==replayRequest.scenario||next.randomWeather!==replayRequest.randomWeather||(next.incidentMode||'none')!==replayRequest.incidentMode)){replayRequest=null;replayBenchmark=null;}S=game.configure(next);badInput=false;$('error').style.display='none';$('setupError').hidden=true;renderUI();}catch(e){badInput=true;$('setupError').hidden=false;$('setupError').textContent=e.message;$('setupConfirm').disabled=true;$('start').disabled=true;$('step').disabled=true;}}
+function liveChange(){if(S.phase==='complete')return;try{const patch={};for(const k of dispatchKeys){patch[k]=k.endsWith('Frac')?Number($(k).value)/100:k==='gridCharge'?$(k).checked:$(k).value;}const before=S;S=game.setDispatch(patch);const fb=Ops.commandFeedback(before,S);if(fb)lastFeedback=fb;renderUI();}catch(e){$('error').style.display='block';$('error').textContent=e.message;}}
+function eventText(r){
+ if(S.phase==='planning')return ['Planning phase','Set dispatch ceilings or choose Auto, then start. Live commands can be changed during the entire mission.'];
+ if(S.phase==='complete')return [S.totals.passed?'Mission achieved':'Mission incomplete',S.totals.passed?'The full 30-day mission met the CFE target without leaving demand unmet.':'Review weather, storage and supply adequacy before starting another mission.'];
+ if(r.unserved>1e-6)return ['Supply shortfall',n(r.unserved)+' MW of demand is not served. Grid imports have reached their limit.'];
+ if(allActive().length)return [allActive().map(e=>e.name).join(' + '),allActive().map(e=>e.detail).join(' ')+' Adjust dispatch if needed.'];
+ if(S.config.scenario==='outage'&&S.run.profiles.nuclear[r.hour]===0)return ['Nuclear unavailable','Firm nuclear generation is offline. Other sources must fill the gap.'];
+ if(r.curtailment>1e-6)return ['Excess clean generation',n(r.curtailment)+' MWh is curtailed this hour after storage limits.'];
+ if(r.batteryCharge+r.hydroCharge>1e-6)return ['Storage charging','Charging '+n(r.batteryCharge+r.hydroCharge)+' MWh this hour; clean attribution is tracked in each reservoir.'];
+ if(r.batteryDischarge+r.hydroDischarge>1e-6)return ['Storage supplying the campus','Storage delivers '+n(r.batteryDischarge+r.hydroDischarge)+' MWh to cover part of the generation gap.'];
+ if(r.gridDirect>1e-6)return ['Grid balancing the gap','Residual grid electricity is '+pct(r.gridCFE)+' clean for this interval.'];
+ return ['Clean generation serves demand','The current interval is supported by dedicated clean generation.'];
+}
+function paintMetric(el,val,cls=''){el.textContent=val;el.className=cls;}
+function renderUI(){
+ $('portfolioSetup').hidden=!setupVisible;$('controlRoom').hidden=setupVisible;$('setupConfirm').disabled=badInput;
+ const cfg=S.config,duration=(mw,mwh)=>mw>0?n(mwh/mw,1)+' h':'—';
+ $('setupLoad').textContent=n(cfg.load,0)+' MW';$('setupGeneration').textContent=n(cfg.solar+cfg.wind+cfg.nuclear,0)+' MW';$('setupBessDuration').textContent=duration(cfg.batteryMW,cfg.batteryMWh);$('setupHydroDuration').textContent=duration(cfg.hydroMW,cfg.hydroMWh);
+ const r=S.row,t=S.totals,c=S.config,planning=S.phase==='planning',complete=S.phase==='complete';
+ $('mapState').innerHTML='<i></i>'+({planning:replayRequest?'Planning replay · seed '+replayRequest.seed:'Planning preview',running:'Day '+S.day+' / '+c.days,paused:pausedAlert?(S.activeIncidents.length?'Equipment fault paused · Day ':'Weather paused · Day ')+S.day:'Paused · Day '+S.day,complete:'Mission complete'}[S.phase])+(S.phase!=='planning'&&S.phase!=='complete'&&allActive().length?' · '+allActive().map(e=>e.name).join(' + '):'');$('clock').textContent=complete?'06:00 +30d':hr(S.activeHour);
+ $('progressText').textContent=S.elapsed+' / '+S.totalHours+' h';$('progressFill').style.width=100*S.elapsed/S.totalHours+'%';
+ $('scoreLabel').textContent=complete?'Final monthly CFE':'Monthly CFE score';paintMetric($('score'),pct(t.cfe),'score '+(t.cfe===null?'':t.cfe>=.85?'ok':'warn'));
+ $('scoreFill').style.width=(t.cfe===null?0:t.cfe*100)+'%';$('scoreMeta').textContent=planning?'Awaiting start':complete?(t.passed?'Target achieved':t.unserved>1e-8?'Unserved demand':'Target not met'):S.elapsed?S.elapsed+' hours completed':'Awaiting first interval';
+ paintMetric($('served'),pct(t.reliability),t.reliability===null?'':t.reliability>=1-1e-8?'ok':'bad');$('hours85').textContent=t.hoursAt85+' / '+S.totalHours;$('cleanMwh').textContent=n(t.clean,0)+' MWh';paintMetric($('unservedMwh'),n(t.unserved,0)+' MWh',t.unserved>1e-6?'bad':'');
+ $('hourHeading').textContent=planning?'Preview interval':complete?'Final interval':'Current interval';$('hourTime').textContent=hr(r.hour)+'–'+hr(r.hour+1);
+ $('loadNow').textContent=n(r.demand,0)+' MW';$('cleanNow').textContent=n(r.cleanServed)+' MW';paintMetric($('hourCFE'),pct(r.cfe),r.cfe>=.85?'ok':'warn');$('gridNow').textContent=n(r.gridImport)+' MW';paintMetric($('unservedNow'),n(r.unserved)+' MW',r.unserved>1e-6?'bad':'');
+ const mix=[['solar',r.generation>0?r.directClean*r.solar/r.generation:0],['wind',r.generation>0?r.directClean*r.wind/r.generation:0],['nuclear',r.generation>0?r.directClean*r.nuclear/r.generation:0],['battery',r.batteryDischarge],['hydro',r.hydroDischarge],['grid',r.gridDirect],['unserved',r.unserved]];
+ $('supplyBar').innerHTML=mix.map(([k,v])=>'<span title="'+k+' '+n(v)+' MW" style="width:'+(r.demand?100*v/r.demand:0)+'%;background:'+C[k]+'"></span>').join('');
+ const [head,body]=eventText(r);$('event').innerHTML='<strong>'+head+'</strong><p>'+body+'</p>';renderWeather();
+ renderDispatch();renderOperator();
+ $('lock').textContent=complete?'Mission complete · dispatch locked':planning?'Setpoints ready · start mission':'Live dispatch · completed hours locked';for(const key of configKeys)$(key).disabled=!planning||!setupVisible;
+ $('start').textContent=planning?'Start mission':S.phase==='running'?'Pause':complete?'Run again':'Resume';$('start').disabled=badInput;$('step').disabled=complete||badInput;$('edit').disabled=setupVisible;$('csv').disabled=!complete;
+ $('balance').textContent=Math.abs(S.run.total.energyBalanceError)<1e-6?'PASS':'FAIL';$('auditMode').textContent=planning?'Plan / preview':S.phase;
+ if(complete&&!shownResults){shownResults=true;$('results').classList.add('visible');$('resultTitle').textContent=t.passed?'Mission accomplished':'Mission completed — try again';$('resultScore').textContent=pct(t.cfe);$('resultScore').style.color=t.passed?'#147750':'#9a5a0b';$('resultDetail').textContent=pct(t.reliability)+' of demand served · '+n(t.clean,0)+' MWh clean energy · '+t.hoursAt85+' hours at or above 85%. Mission seed: '+(S.missionSeed===null?'off':S.missionSeed)+'. '+S.incidents.events.length+' equipment incidents.';$('replayResult').disabled=S.missionSeed===null;
+ const compare=$('resultCompare');if(replayBenchmark&&replayBenchmark.seed===S.missionSeed&&replayBenchmark.scenario===c.scenario){const delta=(t.cfe-replayBenchmark.cfe)*100,servedDelta=(t.reliability-replayBenchmark.reliability)*100;const changed=['solar','wind','nuclear','batteryMW','batteryMWh','batteryRTE','hydroMW','hydroMWh','hydroRTE','gridMW','load','gridChargeThreshold'].some(k=>replayBenchmark.config[k]!==c[k]);compare.hidden=false;compare.textContent=(S.incidents.mode==='none'?'Same-weather replay: CFE ':'Same-event replay: CFE ')+signed(delta,2)+' pp; load served '+signed(servedDelta,2)+' pp vs previous mission.'+(changed?' Installation changed.':' Same installation.');}else{compare.hidden=true;compare.textContent='';}}
+}
+function renderDispatch(){
+ const r=S.row,c=S.config,d=S.dispatch,complete=S.phase==='complete';
+ for(const k of ['solar','wind','nuclear','battery','hydro','grid']){
+  const frac=d[k+'Frac'],availableFraction=S.availability[k];$(k+'Frac').value=Math.round(frac*100);$(k+'Frac').disabled=complete;const card=$('resource-'+k);card.classList.remove('faulted');if(S.phase!=='planning'&&S.phase!=='complete'&&availableFraction<1)card.classList.add('faulted');
+  if(k==='battery'||k==='hydro'){
+   const ch=r[k+'Charge'],ds=r[k+'Discharge'],soc=r[k+'SOC'],energy=c[k+'MWh'],rating=c[k+'MW'],clean=r[k+'CleanSOC'];
+   $('live-'+k).innerHTML=n(ds>1e-7?ds:ch)+' <small>MW</small>';
+   $('caption-'+k).textContent=ds>1e-7?'↑ Discharging':ch>1e-7?'↓ Charging':'Idle / held';
+   $('detail-'+k).textContent='SOC '+n(soc)+' / '+n(energy,0)+' MWh'+(availableFraction<1?' · available '+n(100*availableFraction,0)+'%':'');
+   $('clean-'+k).style.width=(energy?100*clean/energy:0)+'%';$('other-'+k).style.width=(energy?100*(soc-clean)/energy:0)+'%';
+   $('limit-'+k).textContent=n(rating*frac*availableFraction,1)+' MW';$(k+'Mode').value=d[k+'Mode'];$(k+'Mode').disabled=complete;
+   const automatic=d[k+'Mode']==='auto',charge=$(k+'ChargeBtn'),discharge=$(k+'DischargeBtn');
+   $(k+'Auto').checked=automatic;$(k+'Auto').disabled=complete;
+   for(const [button,active] of [[charge,d[k+'Mode']==='charge'],[discharge,d[k+'Mode']==='discharge']]){
+    button.disabled=complete||automatic;button.classList.remove('mode-selected');if(active)button.classList.add('mode-selected');button.setAttribute?.('aria-pressed',String(active));
+   }
+   $(k+'ModeStatus').textContent=automatic?'Auto-balance enabled':d[k+'Mode']==='charge'?'Manual · Charge only':d[k+'Mode']==='discharge'?'Manual · Discharge only':'Manual · Hold';
+  } else if(k==='grid'){
+   $('live-grid').innerHTML=n(r.gridImport)+' <small>MW</small>';$('caption-grid').textContent='Import to load '+n(r.gridDirect)+' MW';$('detail-grid').textContent=n(r.gridCFE*100,0)+'% residual CFE'+(availableFraction<1?' · connection '+n(100*availableFraction,0)+'%':'');$('limit-grid').textContent=n(c.gridMW*frac*availableFraction,1)+' MW';
+  } else {
+   const avail=c[k]*S.run.profiles[k][S.activeHour];$('live-'+k).innerHTML=n(r[k])+' <small>MW</small>';$('caption-'+k).textContent='Available '+n(avail)+' MW'+(availableFraction<1?' · fault':'');$('detail-'+k).textContent='Installed '+n(c[k],0)+' MW';$('limit-'+k).textContent=n(avail*frac,1)+' MW';
+  }
+ }
+ $('priority').value=d.priority;$('priority').disabled=complete;$('gridCharge').checked=d.gridCharge;$('gridCharge').disabled=complete;$('autoDispatch').disabled=complete;
+}
+function signed(v,precision=1){return (Math.abs(v)<1e-8?'':v>0?'+':'−')+n(Math.abs(v)<1e-8?0:Math.abs(v),precision);}
+function renderOperator(){
+ const brief=$('alertBrief'),a=Ops.activeAlert(S),c=S.config,r=S.row;
+ brief.hidden=!a;
+ brief.classList.remove('critical');
+ if(a){
+  if(a.critical)brief.classList.add('critical');
+  $('alertTitle').textContent=a.name+(a.events.length&&r.unserved>1e-8?' · '+a.events.map(e=>e.name).join(' + '):'');
+  const change=[['Solar available',a.solarDelta],['Wind available',a.windDelta]].filter(([,v])=>Math.abs(v)>1e-6).map(([label,v])=>label+' '+signed(v)+' MW');
+  if(a.nuclearOut)change.push('Nuclear unavailable');for(const e of S.activeIncidents)change.push(e.name+': '+n(100*e.factor,0)+'% '+(e.resource==='battery'||e.resource==='hydro'?'power':e.resource==='grid'?'import capacity':'equipment availability'));
+  if(a.unserved>1e-8)change.push(n(a.unserved)+' MW unserved');
+  $('alertImpact').textContent=change.length?change.join(' · '):a.events.map(e=>e.detail).join(' ');
+  $('alertRemain').textContent=(pausedAlert?'PAUSED · ':'')+(a.remaining!==null?a.remaining+'h to next event end':'Open hour');
+ }
+ $('operatorAdvice').textContent=Ops.advice(S);
+ const warning=$('serviceWarning');warning.hidden=false;
+ if(S.totals.unserved>1e-8)warning.textContent=n(S.totals.unserved)+' MWh unserved is already committed. The 100% load objective cannot be recovered this run.';
+ else if(S.phase!=='planning'&&S.phase!=='complete'&&r.unserved>1e-8)warning.textContent='Unserved demand in the OPEN hour: '+n(r.unserved)+' MW. You can still correct this before advancing.';
+ else{warning.hidden=true;warning.textContent='';}
+ if(lastFeedback){const f=lastFeedback,changed=f.changes.length>2?f.changes.slice(0,2).join(' · ')+' +'+(f.changes.length-2)+' more':f.changes.join(' · ');
+  $('commandHeadline').textContent='Day '+f.day+' '+hr(f.hour)+' · '+changed;
+  $('commandDetail').textContent='Open-hour CFE '+signed(f.cfeDelta,2)+' pp · Unserved '+signed(f.unservedDelta)+' MW · Grid '+signed(f.gridDelta)+' MW'+(Math.abs(f.cfeDelta)<1e-8&&Math.abs(f.unservedDelta)<1e-8&&Math.abs(f.gridDelta)<1e-8?' · No immediate change; command remains active.':'');
+ }else{$('commandHeadline').textContent='No live commands yet';$('commandDetail').textContent='Change dispatch to see the effect on the open hour, before it is committed.';}
+ const summary=Ops.summaries(S),today=summary.current,prior=summary.lastComplete;
+ $('checkpointDay').textContent='Day '+S.day+' / '+c.days;
+ paintMetric($('todayCFE'),today?pct(today.cfe):'—',today?(today.cfe>=.85?'ok':'warn'):'');
+ paintMetric($('todayServed'),today?pct(today.reliability):'—',today?(today.reliability>=1-1e-8?'ok':'bad'):'');
+ $('checkpointNote').textContent=prior?'Last closed day '+prior.day+': '+pct(prior.cfe)+' CFE · '+pct(prior.reliability)+' served.':today?today.hours+' / 24 hours committed today.':'No completed hours.';
+ renderMissionTrend(summary);renderHourlyHeatmap();
+ const notice=$('replayNotice');notice.hidden=!replayRequest;if(replayRequest)notice.textContent='Queued replay of mission seed '+replayRequest.seed+'. Edit installed capacity if desired, then start; changing either challenge or weather setting cancels the replay.';
+}
+// Read-only display: a cell is painted only when the hour enters the committed ledger.
+function renderHourlyHeatmap(){
+ const days=S.config.days,total=S.totalHours,grid=$('hourlyHeatmap');
+ if(heatmapDays!==days){
+  let html='<span class="heatmap-clock">Day / h</span>';
+  for(let h=0;h<24;h++){const time=hr(h);html+='<span class="heatmap-clock" title="'+time+'">'+(h%3===0?time.slice(0,2):'')+'</span>';}
+  for(let d=0;d<days;d++){html+='<span class="heatmap-day">D'+(d+1)+'</span>';for(let h=0;h<24;h++){const i=d*24+h;html+='<span id="match-'+i+'" class="heatmap-cell future" title="Day '+(d+1)+' '+hr(i)+'–'+hr(i+1)+': not yet played"></span>';}}
+  grid.innerHTML=html;heatmapDays=days;heatmapRendered=0;
+ }
+ if(S.elapsed<heatmapRendered){for(let i=S.elapsed;i<heatmapRendered;i++){const cell=$('match-'+i);cell.className='heatmap-cell future';cell.title='Day '+Weather.day(i)+' '+hr(i)+'–'+hr(i+1)+': not yet played';}heatmapRendered=S.elapsed;}
+ for(let i=heatmapRendered;i<S.elapsed;i++){
+  const r=S.run.hours[i],cell=$('match-'+i),cfe=r.cfe??0,level=cfe>=.95?'high':cfe>=.85-1e-8?'target':cfe>=.70?'near':'low';
+  cell.className='heatmap-cell '+level+(r.unserved>1e-8?' shortfall':'');
+  cell.title='Day '+Weather.day(i)+' '+hr(i)+'–'+hr(i+1)+' | '+pct(r.cfe)+' CFE | '+n(r.cleanServed,2)+' / '+n(r.demand,2)+' MWh clean | '+pct(r.demand>0?r.served/r.demand:null)+' load served';
+ }
+ heatmapRendered=S.elapsed;
+ $('heatmapCount').textContent=S.elapsed+' / '+total+' hours completed';
+ if(S.elapsed){const i=S.elapsed-1,r=S.run.hours[i];$('heatmapLatest').textContent='Latest completed: Day '+Weather.day(i)+' '+hr(i)+'–'+hr(i+1)+' · '+pct(r.cfe)+' CFE · '+pct(r.demand>0?r.served/r.demand:null)+' load served';}
+ else $('heatmapLatest').textContent='No completed intervals. Start a mission to reveal matches.';
+}
+function renderMissionTrend(summary=Ops.summaries(S)){
+ const q=$('missionChart'),g=q.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),w=1000,h=180;
+ q.width=w*dpr;q.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const l=44,t=12,b=22,r=16,pw=w-l-r,ph=h-t-b,step=pw/S.config.days,x=i=>l+(i-.5)*step,y=v=>t+(1-v)*ph;
+ g.font='11px system-ui, Segoe UI, sans-serif';g.textBaseline='middle';g.textAlign='right';g.fillStyle='#65595e';
+ for(const v of [0,.5,1]){g.strokeStyle='#d9ccd2';g.lineWidth=1;g.beginPath();g.moveTo(l,y(v));g.lineTo(w-r,y(v));g.stroke();g.fillText((v*100)+'%',l-6,y(v));}
+ g.setLineDash([5,4]);g.strokeStyle='#a15f719a';g.beginPath();g.moveTo(l,y(.85));g.lineTo(w-r,y(.85));g.stroke();g.setLineDash([]);
+ for(let i=1;i<=S.config.days;i++){g.fillStyle='#eee6e9';g.fillRect(x(i)-step*.32,t,step*.64,ph);}
+ for(const d of summary.days){if(d.cfe===null)continue;g.save();g.globalAlpha=d.hours===24?1:.6;g.fillStyle=d.reliability<1-1e-8?'#d9656b':d.cfe>=.85?'#419c7d':'#c28d43';g.fillRect(x(d.day)-step*.32,y(d.cfe),step*.64,ph*d.cfe);g.restore();}
+ g.strokeStyle='#db1831';g.lineWidth=2.2;g.beginPath();let started=false;for(const d of summary.days){if(d.cumulativeCFE===null)continue;const px=x(d.day),py=y(d.cumulativeCFE);if(!started){g.moveTo(px,py);started=true;}else g.lineTo(px,py);}if(started)g.stroke();
+ const latest=summary.days[summary.days.length-1];if(latest&&latest.cumulativeCFE!==null){g.fillStyle='#db1831';g.beginPath();g.arc(x(latest.day),y(latest.cumulativeCFE),3.5,0,Math.PI*2);g.fill();}
+ for(let i=1;i<=S.config.days;i++){if(i!==1&&i!==S.config.days&&i%5!==0)continue;g.textAlign='center';g.fillStyle='#65595e';g.fillText('D'+i,x(i),h-10);}
+ $('daysDone').textContent=Math.floor(S.elapsed/24)+' / '+S.config.days+' days completed';
+ $('trendNote').textContent=latest?'Cumulative '+pct(latest.cumulativeCFE)+' CFE · '+pct(latest.cumulativeReliability)+' served':'No completed intervals';
+}
+function checkSevere(){
+ const fresh=Ops.newSevere(S,severeSeen);for(const e of fresh)severeSeen.add(e.id);
+ if(fresh.length&&S.phase==='running'&&$('pauseAlerts').checked){pausedAlert=fresh.map(e=>e.name).join(' + ');S=game.pause();acc=0;}
+}
+function resetTracking(clearReplay=true){lastFeedback=null;severeSeen=new Set();pausedAlert=null;rotorAngle=0;if(clearReplay){replayRequest=null;replayBenchmark=null;}}
+function hideResults(){$('results').classList.remove('visible');shownResults=false;}
+function returnPlan(reset=false,keepReplay=false){setupVisible=true;hideResults();resetTracking(!keepReplay);acc=0;S=reset?game.reset():game.edit();if(keepReplay)S=game.setDispatch(E.dispatchFor(S.config,manualDefaults));else if(!reset)S=game.setDispatch(manualDefaults);badInput=false;$('error').style.display='none';$('setupError').hidden=true;writeFields();renderUI();window.scrollTo?.(0,0);}
+$('setupConfirm').addEventListener('click',()=>{if(!setupVisible||badInput||S.phase!=='planning')return;change();if(badInput)return;setupVisible=false;renderUI();resizeCanvas();window.scrollTo?.(0,0);});
+$('start').addEventListener('click',()=>{if(setupVisible||badInput)return;acc=0;pausedAlert=null;if(S.phase==='running')S=game.pause();else{if(S.phase==='complete'){returnPlan();return;}S=game.start();checkSevere();}renderUI();});
+$('step').addEventListener('click',()=>{if(setupVisible||badInput)return;acc=0;pausedAlert=null;if(S.phase==='running')game.pause();S=game.step();checkSevere();renderUI();});
+$('edit').addEventListener('click',()=>returnPlan());$('reset').addEventListener('click',()=>returnPlan(true));$('editResult').addEventListener('click',()=>returnPlan());$('replayResult').addEventListener('click',()=>{if(S.phase!=='complete'||S.missionSeed===null)return;replayBenchmark={seed:S.missionSeed,scenario:S.config.scenario,cfe:S.totals.cfe,reliability:S.totals.reliability,config:{...S.config}};replayRequest={seed:S.missionSeed,scenario:S.config.scenario,randomWeather:S.config.randomWeather,incidentMode:S.config.incidentMode||'none'};returnPlan(false,true);});$('closeResult').addEventListener('click',()=>{$('results').classList.remove('visible');});
+$('csv').addEventListener('click',()=>{if(S.phase!=='complete')return;const keys=Object.keys(S.run.hours[0]);const headers=['mission_day','clock_hour','weather_seed','weather_events','solar_availability','wind_speed_m_s','wind_availability','mission_seed','equipment_incidents',...['solar','wind','battery','hydro','nuclear','grid'].map(k=>'equipment_availability_'+k),...dispatchKeys.map(k=>'command_'+k),...keys];const quote=v=>'"'+String(v).replaceAll('"','""')+'"';const rows=S.run.hours.map((h,i)=>[Weather.day(i),Weather.clock(i),S.weather.seed===null?'off':S.weather.seed,Weather.at(S.weather,i).map(e=>e.name).join(' | '),S.run.profiles.solar[i],S.weather.windSpeed[i],S.run.profiles.wind[i],S.missionSeed===null?'off':S.missionSeed,G.incidentsAt(S.incidents,i).map(e=>e.name).join(' | '),...['solar','wind','battery','hydro','nuclear','grid'].map(k=>S.incidents.availability[k][i]),...dispatchKeys.map(k=>S.schedule[i][k]),...keys.map(k=>h[k]===null?'':Number.isFinite(h[k])?Number(h[k].toFixed(10)):h[k])]);const csv=headers.join(',')+'\n'+rows.map(row=>row.map(quote).join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='Sunstripe_Carbon_Control_30_Day_Run.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+for(const k of configKeys)$(k).addEventListener('input',change);
+for(const k of dispatchKeys)$(k).addEventListener('input',liveChange);
+for(const k of ['battery','hydro']){
+ const selectManual=mode=>{
+  if(S.phase==='complete'||S.dispatch[k+'Mode']==='auto')return;
+  $(k+'Mode').value=S.dispatch[k+'Mode']===mode?'hold':mode;liveChange();
+ };
+ $(k+'ChargeBtn').addEventListener('click',()=>selectManual('charge'));
+ $(k+'DischargeBtn').addEventListener('click',()=>selectManual('discharge'));
+ $(k+'Auto').addEventListener('change',()=>{if(S.phase==='complete')return;$(k+'Mode').value=$(k+'Auto').checked?'auto':'hold';liveChange();});
+}
+
+$('autoDispatch').addEventListener('click',()=>{if(S.phase==='complete')return;const before=S;S=game.setDispatch(E.dispatchFor(S.config,manualDefaults));const fb=Ops.commandFeedback(before,S);if(fb)lastFeedback=fb;renderUI();});
+
+function renderWeather(){
+ const q=$('weatherChart'),g=q.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),w=720,h=165;
+ q.width=w*dpr;q.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const l=43,t=10,r=15,b=20,pw=w-l-r,ph=h-t-b,offset=(S.day-1)*24;
+ const x=i=>l+(i+.5)*pw/24,y=v=>t+(1-v)*ph;
+ g.font='11px system-ui, Segoe UI, sans-serif';g.fillStyle='#65595e';g.textBaseline='middle';g.textAlign='right';
+ for(const v of [0,.5,1]){g.strokeStyle='#ded3d7';g.lineWidth=1;g.beginPath();g.moveTo(l,y(v));g.lineTo(w-r,y(v));g.stroke();g.fillText((v*100)+'%',l-6,y(v));}
+ for(const i of [0,6,12,18,24]){g.textAlign=i===0?'left':i===24?'right':'center';g.fillText(Weather.clock(i),l+pw*i/24,h-9);}
+ const plot=(arr,count,col,dash,alpha)=>{g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=dash.length?1.6:2.8;g.setLineDash(dash);g.beginPath();for(let i=0;i<count;i++){const v=arr[offset+i];if(i===0)g.moveTo(x(i),y(v));else g.lineTo(x(i),y(v));}g.stroke();if(count>0&&!dash.length){g.fillStyle=col;g.beginPath();g.arc(x(count-1),y(arr[offset+count-1]),3,0,Math.PI*2);g.fill();}g.restore();};
+ const shown=S.phase==='planning'?0:S.phase==='complete'?24:Math.min(24,S.activeHour-offset+1);
+ plot(S.weather.ideal.solar,24,'#b27811',[5,4],.65);plot(S.weather.ideal.wind,24,'#217d99',[5,4],.65);
+ if(shown){plot(S.run.profiles.solar,shown,'#b27811',[],1);plot(S.run.profiles.wind,shown,'#217d99',[],1);g.strokeStyle='#74616c80';g.setLineDash([3,3]);g.beginPath();g.moveTo(x(shown-1),t);g.lineTo(x(shown-1),h-b);g.stroke();g.setLineDash([]);}
+ $('curveHeading').textContent='Generation curves · Day '+S.day;
+ $('solarCF').textContent=n(100*S.run.profiles.solar[S.activeHour],1)+'%';
+ $('windSpeed').textContent=n(S.weather.windSpeed[S.activeHour],1)+' m/s';
+ $('windCF').textContent=n(100*S.run.profiles.wind[S.activeHour],1)+'%';
+ $('weatherSeed').textContent=S.phase==='planning'?'Not started':S.missionSeed===null?'Events off':'Seed '+S.missionSeed;
+ const revealed=S.phase==='planning'?[]:[...S.weather.events,...S.incidents.events].filter(e=>e.end>offset&&e.start<=S.activeHour&&e.start<offset+24).sort((a,b)=>a.start-b.start);
+ const active=S.phase==='planning'||S.phase==='complete'?[]:allActive();
+ $('weatherStatus').textContent=S.phase==='planning'?(S.config.randomWeather||S.incidents.mode!=='none'?'Random mission events will reveal as they occur.':'Ideal scenario baseline; no random events.'):active.length?active.map(e=>e.name).join(' + ')+' active':S.phase==='complete'?'Mission finished. Full event ledger included in export.':'No active disturbance.';
+ $('weatherEvents').innerHTML=revealed.length?revealed.map(e=>'<div class="weather-entry '+(e.category==='equipment'?'incident ':'')+(active.includes(e)?'active':'')+'"><strong>'+e.name+(active.includes(e)?' · ACTIVE':' · ENDED')+'</strong><small>'+hr(e.start)+'–'+hr(e.end)+' · '+e.detail+'</small></div>').join(''):'<div class="weather-idle">'+(S.phase==='planning'?'Start mission to reveal weather events.':'No weather or equipment events yet today.')+'</div>';
+}
+
+/* Original illustrated canvas scene. All dynamic outputs follow the actual ledger. */
+const P={solar:[184,168],wind:[547,150],nuclear:[915,167],battery:[186,380],hydro:[912,380],grid:[550,484],campus:[550,318]};
+function poly(points,fill,stroke,width=1){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+function line(points,color,width=1,dash=[]){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();ctx.setLineDash([]);}
+function ellipse(x,y,rx,ry,fill,stroke,width=1){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+function round(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+function txt(s,x,y,size=12,color='#dcefe6',weight=500,align='center'){ctx.font=weight+' '+size+'px system-ui, Segoe UI, sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+function shade(a,b,k){const h=x=>parseInt(x.slice(1),16),A=h(a),B=h(b);const p=[16,8,0].map(s=>Math.round(((A>>s)&255)*(1-k)+((B>>s)&255)*k));return '#'+p.map(x=>x.toString(16).padStart(2,'0')).join('');}
+function pad(x,y,rx,ry,fill='#315c4d'){ellipse(x,y+9,rx,ry,'#0b282838');poly([[x-rx,y],[x,y-ry],[x+rx,y],[x,y+ry]],fill,'#557d68',1);poly([[x-rx,y],[x,y+ry],[x+rx,y],[x+rx,y+6],[x,y+ry+6],[x-rx,y+6]],'#22483d');}
+function box(x,y,w,d,h,front,side,top){const a=[x,y],b=[x+w,y+w*.15],c=[x+w+d*.72,y+w*.15-d*.42],e=[x+d*.72,y-d*.42],up=p=>[p[0],p[1]-h];poly([a,b,up(b),up(a)],front,'#172f30',.6);poly([b,c,up(c),up(b)],side,'#172f30',.6);poly([up(a),up(b),up(c),up(e)],top,'#33534d',.7);}
+function tree(x,y,size=1,day=1){ellipse(x+3,y+2,10*size,4*size,'#132d2960');line([[x,y],[x,y-13*size]],'#77654e',2.5*size);poly([[x-10*size,y-6*size],[x,y-27*size],[x+10*size,y-6*size]],shade('#1c4d45','#47875b',day));poly([[x,y-27*size],[x+10*size,y-6*size],[x,y-8*size]],shade('#153f3c','#30684d',day));}
+function label(x,y,title,value,color,w=162){round(x-w/2,y,w,43,8,'#0c2423ec','#51716b');ellipse(x-w/2+12,y+13,4,4,color);txt(title,x-w/2+22,y+13,12,'#e5f1ec',700,'left');txt(value,x,y+30,12,color,650);}
+function pathPoint(points,f){const lens=[];let length=0;for(let i=1;i<points.length;i++){const d=Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]);lens.push(d);length+=d;}let offset=f*length;for(let i=0;i<lens.length;i++){if(offset<=lens[i]||i===lens.length-1){const q=cap(offset/lens[i],0,1),a=points[i],b=points[i+1];return [a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,Math.atan2(b[1]-a[1],b[0]-a[0])];}offset-=lens[i];}return [0,0,0];}
+const routes={solar:[[184,168],[285,195],[393,283],[550,318]],wind:[[547,150],[547,211],[550,318]],nuclear:[[915,167],[803,196],[704,281],[550,318]],battery:[[186,380],[302,377],[401,342],[550,318]],hydro:[[912,380],[804,378],[705,343],[550,318]],grid:[[550,484],[550,423],[550,318]]};
+function flow(key,value,now){let route=routes[key];line(route,'#183c3750',13);line(route,'#9ab6a75c',3);if(Math.abs(value)<1e-6)return;const dir=value>=0?1:-1,amount=Math.abs(value),color=C[key];if(dir<0)route=[...route].reverse();ctx.save();ctx.shadowColor=color;ctx.shadowBlur=9;line(route,color,Math.min(4,1.7+amount*.018));ctx.restore();const count=cap(Math.ceil(amount/22),1,6);for(let i=0;i<count;i++){const f=((now*(.00011+Math.min(amount,150)*.000001)+i/count)%1+1)%1;const [x,y,a]=pathPoint(route,f);ctx.save();ctx.translate(x,y);ctx.rotate(a);poly([[-6,-3],[4,-3],[9,0],[4,3],[-6,3]],'#e3fff2');ctx.restore();}}
+function landscape(hour,now,cloudy){const day=cap(Math.sin((hour+0.5-6)*Math.PI/12)*1.25,0,1);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,shade('#162c41','#83bac0',day));sky.addColorStop(.43,shade('#233f3b','#82b6a0',day));sky.addColorStop(1,shade('#1a3935','#4f8768',day));ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ if(hour<6||hour>=18){for(let i=0;i<28;i++){const x=(i*149+39)%W,y=7+(i*47)%57;ellipse(x,y,1.2,1.2,'#c8e6ef7a');}ellipse(950,49,19,19,'#dce9c9');ellipse(958,43,19,19,shade('#162c41','#83bac0',day));}
+ else{const sx=120+cap((hour-6)/12,0,1)*860,sy=65-Math.sin((hour-6)/12*Math.PI)*37;ctx.save();ctx.shadowColor='#f5d17b';ctx.shadowBlur=26;ellipse(sx,sy,19,19,'#fae2a0');ctx.restore();}
+ const cloudCount=cloudy?6:3;for(let i=0;i<cloudCount;i++){const x=(i*245+now*.008)%1250-50,y=35+(i%2)*18;ellipse(x,y,39,10,cloudy?'#aec6c895':'#e1ede45e');ellipse(x-13,y-6,18,13,cloudy?'#aec6c895':'#e1ede45e');ellipse(x+9,y-5,21,13,cloudy?'#aec6c895':'#e1ede45e');}
+ poly([[0,106],[87,53],[162,81],[243,41],[354,100],[450,55],[560,97],[704,43],[812,88],[932,50],[1100,102],[1100,155],[0,155]],shade('#213e3c','#659e85',day));
+ poly([[0,125],[130,79],[260,117],[415,83],[570,118],[740,88],[885,120],[1010,87],[1100,123],[1100,180],[0,180]],shade('#274d42','#75ae86',day));
+ const land=ctx.createLinearGradient(0,90,0,H);land.addColorStop(0,shade('#295047','#78a982',day));land.addColorStop(1,shade('#20413b','#416e55',day));ctx.fillStyle=land;ctx.fillRect(0,112,W,H-112);
+ // Subtle topography and field lines.
+ ctx.save();ctx.globalAlpha=.13;for(let i=-15;i<29;i++)line([[i*72-200,112],[i*72+400,H]],'#bde3bb',.65);for(let i=-9;i<36;i++)line([[i*72+300,112],[i*72-300,H]],'#bde3bb',.65);ctx.restore();
+ // Small terrain contours, landscape edge trees, two-dimensional waterway.
+ poly([[0,465],[85,445],[155,482],[210,475],[320,540],[373,560],[0,560]],shade('#245657','#519e9d',day),'#7aa99e66');
+ line([[0,472],[72,457],[145,491],[210,485],[330,551]],'#8ec6b54a',2);
+ for(const [x,y,s] of [[45,148,.8],[75,136,.65],[315,136,.58],[345,151,.75],[377,126,.6],[724,145,.65],[763,125,.55],[1031,142,.85],[1060,155,.75],[80,290,.8],[63,312,.65],[1041,297,.7],[1060,328,.85],[335,474,.8],[370,497,.65],[745,496,.7],[786,471,.75],[1020,498,.9],[1050,520,.75],[435,535,.6],[655,545,.62]])tree(x,y,s,day);
+ return day;
+}
+function solarPlant(x,y,r,day){pad(x,y,126,57);for(let a=0;a<3;a++)for(let b=0;b<4;b++){const px=x-103+b*43+a*11,py=y-20+a*17+b*5;line([[px+5,py+12],[px+5,py+17]],'#a8bac3',2);const color=shade('#17304a','#274f70',day);poly([[px,py],[px+32,py+4],[px+42,py-6],[px+10,py-10]],color,'#9dc5d3',.75);line([[px+16,py+2],[px+26,py-8]],'#9dc5d380',.7);line([[px+5,py-5],[px+37,py-1]],'#9dc5d380',.7);if(r.solar>0)line([[px+2,py-1],[px+31,py+3]],'#f5ce78a0',.7);}
+ label(x,y+44,'SOLAR',n(r.solar)+' MW output',C.solar,162);}
+function turbine(x,y,height,angle,active){ellipse(x+4,y+1,11,4,'#193a3166');poly([[x-4,y],[x+4,y],[x+2,y-height],[x-2,y-height]],'#e1ece9','#789397',.7);ellipse(x,y-height,5,5,'#f0f5f3','#465f62');for(let i=0;i<3;i++){const a=angle+i*2*Math.PI/3;const ux=Math.cos(a),uy=Math.sin(a),vx=-uy,vy=ux;poly([[x+ux*4+vx*3,y-height+uy*4+vy*3],[x+ux*36+vx*3,y-height+uy*36+vy*3],[x+ux*43,y-height+uy*43],[x+ux*22-vx*4,y-height+uy*22-vy*4]],active?'#eff7ef':'#b0c3be','#789397',.6);}ellipse(x,y-height,4.1,4.1,'#dfe8e5');}
+function windPlant(x,y,r,now,capMW){pad(x,y,120,47);const rate=capMW>0?r.wind/capMW:0;const a=rotorAngle;turbine(x-48,y+2,70,a,rate>0);turbine(x+36,y+12,78,a+.8,rate>0);label(x,y+43,'WIND',n(r.wind)+' MW output',C.wind,162);}
+function tower(x,y,h,active,now){ellipse(x+5,y+3,29,10,'#152e2d66');poly([[x-25,y],[x-17,y-h*.5],[x-23,y-h],[x+23,y-h],[x+17,y-h*.5],[x+25,y]],'#bcc9c5','#6e8986',1);poly([[x+4,y-h],[x+23,y-h],[x+17,y-h*.5],[x+25,y],[x+6,y+2]],'#8fa6a5');ellipse(x,y-h,23,7,'#dde6e1','#75908f');ellipse(x,y-h,16,4,'#708f8d');if(active){for(let i=0;i<4;i++){const f=((now*.00022+i/4)%1);ctx.save();ctx.globalAlpha=.23*(1-f);ellipse(x+f*19,y-h-10-f*38,10+f*16,7+f*8,'#ebf3ed');ctx.restore();}}}
+function nuclearPlant(x,y,r,now){pad(x,y,127,57);box(x-40,y+10,69,42,30,'#779395','#587b7b','#b4ccbf');box(x-30,y+2,28,20,43,'#a2b2a7','#758e83','#d6ded0');tower(x-69,y+1,54,r.nuclear>1e-6,now);tower(x+42,y+18,61,r.nuclear>1e-6,now+1100);label(x,y+47,'NUCLEAR',r.nuclear>0?n(r.nuclear)+' MW output':'0 MW · offline',C.nuclear,170);}
+function storageBox(x,y,level,clean){box(x-33,y,66,35,31,'#778d85','#536c69','#b9c8b9');for(let i=0;i<5;i++){line([[x-28+i*12,y+1+i*1.8],[x-28+i*12,y-27+i*1.8]],'#526e69',1.4);}round(x-24,y-17,49,9,2,'#203b38');round(x-22,y-15,45*cap(level,0,1),5,1,'#91bbca');if(clean>0)round(x-22,y-15,45*cap(clean,0,1),5,1,'#70dfae');}
+function statusStore(charge,discharge){return discharge>1e-6?'OUT '+n(discharge)+' MW':charge>1e-6?'IN '+n(charge)+' MW':'IDLE';}
+function batteryPlant(x,y,r,c){pad(x,y,123,52);const frac=c.batteryMWh>0?r.batterySOC/c.batteryMWh:0,clean=c.batteryMWh>0?r.batteryCleanSOC/c.batteryMWh:0;storageBox(x-54,y-9,frac,clean);storageBox(x+30,y+10,frac,clean);label(x,y+42,'BESS',statusStore(r.batteryCharge,r.batteryDischarge)+' · '+n(frac*100,0)+'%',C.battery,184);}
+function hydroPlant(x,y,r,c,now){pad(x,y,130,56);const f=c.hydroMWh>0?r.hydroSOC/c.hydroMWh:0;poly([[x-103,y-14],[x-27,y-41],[x+21,y-17],[x-57,y+13]],'#708f80','#92b2a2');poly([[x-95,y-13],[x-27,y-35],[x+12,y-17],[x-57,y+7]],shade('#27434c','#54aebe',f),'#85c8d8');poly([[x-40,y+12],[x+47,y-17],[x+105,y+12],[x+16,y+41]],'#678b84','#a7c5b4');poly([[x-30,y+11],[x+47,y-11],[x+96,y+13],[x+17,y+34]],shade('#315e69','#6ab6c6',1-f),'#8cc6d3');poly([[x-56,y+9],[x-42,y+15],[x+15,y-6],[x+6,y-12]],'#c6d0be','#526b68');line([[x-38,y+3],[x+1,y+17]],'#354b4b',9);line([[x-38,y+3],[x+1,y+17]],'#83c6db',4);if(r.hydroCharge+r.hydroDischarge>1e-6){const q=(now*.0008)%1;const f2=r.hydroCharge>0?1-q:q;ellipse(x-38+39*f2,y+3+14*f2,4,3,'#e5fbff');}for(let i=0;i<3;i++){line([[x-76+i*13,y-13+i*4],[x-59+i*13,y-18+i*4]],'#bce8ed88',1);line([[x+12+i*15,y+26-i*4],[x+29+i*15,y+20-i*4]],'#bce8ed88',1);}
+ label(x,y+47,'PUMPED HYDRO',statusStore(r.hydroCharge,r.hydroDischarge)+' · '+n(f*100,0)+'%',C.hydro,196);}
+function pylon(x,y,h){ellipse(x,y+2,18,6,'#19352f66');const a=[x-13,y],b=[x+13,y],c=[x,y-h];line([a,c,b], '#c1d2cb',2.3);for(let i=1;i<=4;i++){const f=i/5,ww=13*(1-f),yy=y-h*f;line([[x-ww,yy],[x+ww,yy]],'#b4ccc4',1.4);if(i<4){const f2=(i+1)/5,ww2=13*(1-f2);line([[x-ww,yy],[x+ww2,y-h*f2]],'#a6bfb6',1.15);line([[x+ww,yy],[x-ww2,y-h*f2]],'#a6bfb6',1.15);}}for(let i=0;i<2;i++){const yy=y-h+10+i*13;line([[x-21+i*4,yy],[x+21-i*4,yy]],'#d2ded8',2);}}
+function gridPlant(x,y,r){pad(x,y,113,34);pylon(x-45,y-7,61);pylon(x+43,y+7,61);line([[x-66,y-58],[x-5,y-43],[x+64,y-44]],'#c1d1cb',1.3);line([[x-50,y-46],[x-5,y-32],[x+50,y-32]],'#c1d1cb',1.2);label(x,y+26,'OPEN GRID',n(r.gridImport)+' MW · '+n(r.gridCFE*100,0)+'% CFE',C.grid,182);}
+function dataCenter(x,y,r,day){pad(x,y,119,61,'#3b6556');const active=r.served>=r.demand-1e-6,light=active?'#a7f3cf':'#ff9b9c';box(x-85,y-12,123,48,53,'#778f87','#4b6f67','#cbd7c9');box(x-42,y+24,113,38,34,'#81968d','#527269','#c2cfc0');for(let i=0;i<8;i++){const yy=y-42+i*2.3;round(x-75+i*14,yy,9,16,1,day>.45?'#304b48':light);if(day<=.45){ctx.save();ctx.globalAlpha=.25;round(x-76+i*14,yy-1,11,18,2,light);ctx.restore();}}for(let i=0;i<7;i++)round(x-34+i*13,y+3+i*1.8,8,13,1,day>.45?'#315550':light);for(let i=0;i<4;i++){box(x-63+i*24,y-61+i*3,17,13,5,'#879491','#637b75','#d8ded0');ellipse(x-57+i*24,y-62+i*3,5,3,'#657d76');}ellipse(x+8,y+48,10,4,'#173d30');ctx.save();ctx.shadowColor=light;ctx.shadowBlur=12;ellipse(x+8,y+43,5,5,light);ctx.restore();label(x,y+51,'DATA CENTER',n(r.served,0)+' / '+n(r.demand,0)+' MW served',active?C.campus:C.unserved,196);}
+function weatherFX(now){
+ if(S.phase==='planning'||S.phase==='complete')return;
+ const kinds=new Set(S.activeWeather.map(e=>e.kind));
+ const wet=kinds.has('rain')||kinds.has('thunder')||kinds.has('typhoon'),snow=kinds.has('snow');
+ if(wet){ctx.save();ctx.globalAlpha=kinds.has('typhoon')?.48:.30;const count=kinds.has('typhoon')?100:54;for(let i=0;i<count;i++){const x=(i*127+now*(kinds.has('typhoon')?.14:.04))%W,y=(i*73+now*.19)%H;line([[x,y],[x+(kinds.has('typhoon')?19:6),y-17]],'#cce0e9',1.4);}ctx.restore();}
+ if(snow){ctx.save();ctx.globalAlpha=.55;for(let i=0;i<80;i++){const x=(i*93+Math.sin(now*.001+i)*18+W)%W,y=(i*71+now*.034)%H;ellipse(x,y,2.1,2.1,'#eff6fc');}ctx.restore();}
+ if(kinds.has('thunder')&&Math.floor(now/240)%29===0){ctx.save();ctx.shadowBlur=16;ctx.shadowColor='#e9ebff';line([[780,18],[760,47],[778,45],[750,89]],'#f4f7ff',3);ctx.restore();}
+ if(kinds.has('gust')||kinds.has('typhoon')||kinds.has('cutout')){ctx.save();ctx.globalAlpha=.23;for(let i=0;i<10;i++){const xx=(i*139+now*.16)%W;line([[xx,97+i*41],[xx+48,93+i*41]],'#e8f9f3',1.7);}ctx.restore();}
+}
+function draw(now){
+ const r=S.row,c=S.config;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,W,H);const cloudy=c.scenario==='cloudy'||S.activeWeather.some(e=>['cloud','rain','snow','thunder','typhoon'].includes(e.kind));const visualHour=(S.clockHour+(S.phase==='running'?cap(acc/(1450/Number($('speed').value||1)),0,.999):0))%24;const day=landscape(visualHour,now,cloudy);weatherFX(now);
+ const harvested=r.generation>0?cap((r.generation-r.curtailment)/r.generation,0,1):0;
+ // Net storage value determines flow direction. Source lanes show generation accepted by the common bus.
+ flow('solar',r.solar*harvested,now);flow('wind',r.wind*harvested,now);flow('nuclear',r.nuclear*harvested,now);flow('battery',r.batteryDischarge-r.batteryCharge,now);flow('hydro',r.hydroDischarge-r.hydroCharge,now);flow('grid',r.gridImport,now);
+ solarPlant(...P.solar,r,day);windPlant(...P.wind,r,now,c.wind);nuclearPlant(...P.nuclear,r,now);batteryPlant(...P.battery,r,c);hydroPlant(...P.hydro,r,c,now);gridPlant(...P.grid,r);dataCenter(...P.campus,r,day);
+}
+function resizeCanvas(){const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=W*dpr;canvas.height=H*dpr;}
+function frame(now){const delta=lastFrame?cap(now-lastFrame,0,125):0;lastFrame=now;rotorAngle=(rotorAngle+delta*.0022*(S.config.wind?cap(S.row.wind/S.config.wind,0,1):0))%(Math.PI*2);if(S.phase==='running'){acc+=delta;const ms=1450/Number($('speed').value||1);while(acc>=ms&&S.phase==='running'){acc-=ms;S=game.step();checkSevere();renderUI();}}if(!setupVisible)draw(now);window.requestAnimationFrame(frame);}
+window.addEventListener('resize',()=>{resizeCanvas();renderWeather();renderMissionTrend();});resizeCanvas();$('pauseAlerts').checked=true;writeFields();renderUI();window.requestAnimationFrame(frame);
+</script>
+</body></html>
